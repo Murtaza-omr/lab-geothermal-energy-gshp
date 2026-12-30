@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 69 — Geothermal Energy &amp; Ground-Source Heat Pump Engineering Lab | مختبر هندسة الطاقة الحرارية الأرضية والمضخات الحرارية الأرضية — المطور مرتضى</title>
+<meta name="description" content="Interactive bilingual university lab: geothermal gradient and heat-in-place, production/injection doublet, binary ORC and simplified flash, direct-use heat exchanger LMTD/epsilon-NTU, ground-source heat pump COP and boreholes, ground thermal drift, scaling screening, LCOE/NPV economics, strict CSV production history. Educational only — simplified models labelled, not drilling, reservoir or design certification. By المطور مرتضى / Developer Mortada.">
+<style>
+:root{--bg:#040a17;--bg2:#081426;--card:rgba(13,27,48,.78);--card2:rgba(17,36,63,.85);--line:rgba(56,189,248,.22);--txt:#e8f3ff;--mut:#9db8d6;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--amber:#fbbf24;--red:#f87171;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(167,139,250,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,#03070f);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#mzCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%)}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,20,38,.82);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+nav .brand{font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:.86rem;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+nav a:hover{color:var(--txt);border-color:var(--line);background:rgba(56,189,248,.08)}
+#langBtn{margin-inline-start:auto;cursor:pointer;border:1px solid var(--line);background:linear-gradient(90deg,rgba(52,211,153,.18),rgba(56,189,248,.18));color:var(--txt);border-radius:999px;padding:6px 16px;font-weight:700}
+.hero{position:relative;margin-top:16px;border-radius:24px;padding:2px;background:conic-gradient(from var(--mz-ang,0deg),var(--em),var(--sky),var(--vio),var(--em));animation:mzspin 9s linear infinite}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mzspin{to{--mz-ang:360deg}}
+.hero-in{background:rgba(6,15,30,.94);border-radius:22px;padding:22px 20px 16px;overflow:hidden}
+.lab-tag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;color:#06281c;background:linear-gradient(90deg,var(--em),var(--sky));border-radius:999px;padding:3px 14px}
+h1{margin:10px 0 4px;font-size:clamp(1.7rem,5.4vw,3rem);line-height:1.25;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mzflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(56,189,248,.25))}
+@keyframes mzflow{to{background-position:220% 0}}
+.sub{color:var(--mut);margin:2px 0 8px;font-size:1.02rem}
+.credit{font-weight:800}.credit .dev{color:var(--em)}
+#heroCanvas{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(10,25,47,.9),rgba(5,12,24,.95));margin-top:12px}
+.notice{margin-top:14px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:14px;padding:10px 14px;font-size:.93rem}
+section{scroll-margin-top:110px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+section::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;animation:mzflow 6s linear infinite}
+h2{margin:0 0 6px;font-size:1.35rem}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--em),var(--sky));color:#04263a;font-size:1rem;margin-inline-end:8px;vertical-align:middle;animation:mzpulse 2.6s ease-in-out infinite}
+@keyframes mzpulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.lead{color:var(--mut);margin:4px 0 12px}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;color:#3a2a02;background:var(--amber);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.tag.edu{background:var(--vio);color:#1d103d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px 13px;position:relative;overflow:hidden;animation:mzglow 3.4s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:.7s}.kpi:nth-child(3n+1){animation-delay:1.3s}
+@keyframes mzglow{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 18px rgba(56,189,248,.28)}}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 5s linear infinite}
+.kpi .kl{font-size:.8rem;color:var(--mut)}
+.kpi .kv{font-size:1.42rem;font-weight:900;background:linear-gradient(90deg,#a7f3d0,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.kpi .ku{font-size:.78rem;color:var(--mut);direction:ltr;text-align:start}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:12px 0}
+.f label{display:block;font-size:.83rem;color:var(--mut);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;background:rgba(4,12,24,.85);border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:9px 11px;font-size:1rem;direction:ltr;text-align:start}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin-top:10px}
+.rrow{background:rgba(6,16,32,.75);border:1px solid rgba(56,189,248,.14);border-radius:12px;padding:9px 12px}
+.rrow .rl{font-size:.8rem;color:var(--mut)}
+.rrow .rv{font-size:1.16rem;font-weight:800;color:#c9f7e3;direction:ltr;text-align:start}
+.rrow .rv small{color:var(--mut);font-weight:600}
+html[lang="en"] .eq-ar{display:none}html[lang="ar"] .eq-en{display:none}.eq{direction:ltr;text-align:left;background:rgba(4,12,24,.8);border:1px dashed rgba(167,139,250,.4);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;font-size:.86rem;color:#d8ccff;margin-top:12px;overflow-x:auto;white-space:pre-wrap}
+.warn{display:none;margin-top:11px;border:1px solid rgba(248,113,113,.55);background:rgba(248,113,113,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.warn.on{display:block}
+.err{display:none;margin-top:11px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.err.on{display:block}
+canvas.chart{width:100%;height:230px;display:block;margin-top:13px;background:rgba(4,12,24,.7);border:1px solid rgba(56,189,248,.16);border-radius:14px}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:10px 20px;font-weight:800;color:#04263a;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:200% 100%;animation:mzflow 5s linear infinite;position:relative;overflow:hidden;margin:4px 2px}
+.btn.ghost{background:rgba(56,189,248,.12);color:var(--txt);border:1px solid var(--line);animation:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mzshine 3.6s ease-in-out infinite}
+@keyframes mzshine{0%,55%{left:-60%}85%,100%{left:120%}}
+.log{background:rgba(4,12,24,.8);border:1px solid rgba(56,189,248,.16);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--mut);max-height:150px;overflow:auto;margin-top:12px}
+.log div{border-bottom:1px dashed rgba(56,189,248,.12);padding:3px 0}
+footer{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+footer a{color:var(--sky);text-decoration:none;font-weight:700}
+.refs{font-size:.9rem;color:var(--mut)}
+.refs li{margin:4px 0}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;z-index:80;background:radial-gradient(circle at 32% 28%,#ffb3ab,#ef4444 45%,#991b1b 90%);box-shadow:0 10px 28px rgba(239,68,68,.5),inset 0 -8px 16px rgba(0,0,0,.35);animation:sabbob 3s ease-in-out infinite}
+@keyframes sabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:4px;top:5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(8,20,38,.97);border:1px solid var(--line);border-radius:20px;z-index:81;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.on{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,rgba(239,68,68,.22),rgba(56,189,248,.16));font-weight:900}
+.sab-head button{margin-inline-start:auto;background:none;border:0;color:var(--txt);font-size:1.15rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:13px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:9px 13px;border-radius:15px;font-size:.93rem;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.25);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.3);align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 9px}
+.quick button{cursor:pointer;border:1px solid var(--line);background:rgba(56,189,248,.1);color:var(--txt);border-radius:999px;padding:5px 12px;font-size:.82rem}
+.sab-in{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.sab-in input{font-size:16px;flex:1;background:rgba(4,12,24,.9);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:10px 15px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}section,nav{backdrop-filter:none;-webkit-backdrop-filter:none}.btn{min-height:44px}.f input{min-height:44px}.quick button{min-height:44px;padding:10px 14px}footer a{display:inline-block;padding:10px 4px}#heroCanvas{height:190px}section{padding:15px;scroll-margin-top:84px}.kpi .kv{font-size:1.22rem}nav{gap:5px;padding:7px 9px}nav .brand{display:none}nav a{font-size:.8rem;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center}#langBtn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#mzCanvas,#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><canvas id="mzCanvas" aria-hidden="true"></canvas><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="LAB 69"><span class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#m1" data-ar="الخزان" data-en="Reservoir">الخزان</a>
+<a href="#m2" data-ar="الزوج" data-en="Doublet">الزوج</a>
+<a href="#m3" data-ar="ORC" data-en="ORC">ORC</a>
+<a href="#m4" data-ar="المبادل" data-en="HX">المبادل</a>
+<a href="#m5" data-ar="GSHP" data-en="GSHP">GSHP</a>
+<a href="#m6" data-ar="الانجراف" data-en="Drift">الانجراف</a>
+<a href="#m7" data-ar="الترسّب" data-en="Scaling">الترسّب</a>
+<a href="#m8" data-ar="الاقتصاد" data-en="Economics">الاقتصاد</a>
+<a href="#m9" data-ar="CSV صارم" data-en="Strict CSV">CSV صارم</a>
+<button id="langBtn" type="button">English</button></nav>
+<header class="hero"><div class="hero-in">
+<span class="lab-tag">LAB 69 · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<h1 data-ar="مختبر هندسة الطاقة الحرارية الأرضية والمضخات الحرارية الأرضية" data-en="Geothermal Energy &amp; Ground-Source Heat Pump Engineering Lab">مختبر هندسة الطاقة الحرارية الأرضية والمضخات الحرارية الأرضية</h1>
+<p class="sub" data-ar="تدرج حراري وحرارة في المكان، زوج إنتاج/حقن واختراق حراري، دورة ORC ثنائية ووميض مبسّط، مبادل استخدام مباشر LMTD/ε-NTU، مضخة حرارية أرضية وآبار، انجراف حراري، فرز ترسّب وتآكل، اقتصاديات LCOE/NPV، وCSV تاريخ إنتاج صارم — حسابات حية من مدخلاتك." data-en="Geothermal gradient and heat-in-place, production/injection doublet and thermal breakthrough, binary ORC and simplified flash, direct-use LMTD/ε-NTU heat exchanger, ground-source heat pump and boreholes, ground thermal drift, scaling/corrosion screening, LCOE/NPV economics, and strict production-history CSV — live calculations from your inputs.">تدرج حراري وحرارة في المكان، زوج إنتاج/حقن واختراق حراري، دورة ORC ثنائية ووميض مبسّط، مبادل استخدام مباشر LMTD/ε-NTU، مضخة حرارية أرضية وآبار، انجراف حراري، فرز ترسّب وتآكل، اقتصاديات LCOE/NPV، وCSV تاريخ إنتاج صارم — حسابات حية من مدخلاتك.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</span> · <span class="dev">Developer: MURTAZA</span></p>
+<canvas id="heroCanvas" role="img" aria-label="مشهد متحرك لآبار حرارية أرضية وطبقات أرض" data-aria-ar="مشهد متحرك لآبار حرارية أرضية وطبقات أرض" data-aria-en="Animated geothermal wells and earth strata scene"></canvas>
+<div class="notice"><strong data-ar="تعليمي فقط:" data-en="Educational only:">تعليمي فقط:</strong> <span data-ar="هذا المختبر ليس تصميم حفر ولا تقييم خزان ولا شهادة تصميم ولا بديلاً عن مهندس مرخّص وبيانات موقع حقيقية. كل نموذج مبسّط أو تجريبي موسوم صراحة داخل قسمه بالعربي والإنجليزي، والعيّنة الاصطناعية موسومة." data-en="This lab is not drilling design, not reservoir assessment, not design certification, and not a substitute for a licensed engineer and real site data. Every simplified or empirical model is explicitly labelled in its section in both languages, and the synthetic sample is labelled.">هذا المختبر ليس تصميم حفر ولا تقييم خزان ولا شهادة تصميم ولا بديلاً عن مهندس مرخّص وبيانات موقع حقيقية. كل نموذج مبسّط أو تجريبي موسوم صراحة داخل قسمه بالعربي والإنجليزي، والعيّنة الاصطناعية موسومة.</span></div>
+</div></header>
+<section id="dashboard">
+<h2><span class="n">◈</span><span data-ar="لوحة التحكم الحية — 14 مؤشراً محسوباً" data-en="Live dashboard — 14 computed KPIs">لوحة التحكم الحية — 14 مؤشراً محسوباً</span></h2>
+<p class="lead"><span class="tag edu" data-ar="تعليمي — نماذج مبسّطة موسومة في أقسامها" data-en="Educational — simplified models labelled in their sections">تعليمي — نماذج مبسّطة موسومة في أقسامها</span></p>
+<p class="lead" data-ar="كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً." data-en="Every KPI is computed live from the section inputs below; change a linked input and the dashboard and charts update immediately.">كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً.</p>
+<div class="err" id="invalidBanner" role="alert"></div>
+<div class="kpis" id="kpiGrid"></div>
+<canvas class="chart" id="chartDash" role="img" aria-label="رسم حرارة الخزان مقابل العمق" data-aria-ar="رسم حرارة الخزان مقابل العمق" data-aria-en="Reservoir temperature versus depth chart"></canvas>
+<div style="margin-top:12px">
+<button class="btn" id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+<button class="btn" id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+<span id="exportStatus" role="status"></span></div>
+<div class="log" id="eventLog" role="log" aria-label="سجل الأحداث" data-aria-ar="سجل الأحداث" data-aria-en="Event log"></div>
+</section>
+<section id="m1"><h2><span class="n">1</span><span data-ar="التدرج الحراري الأرضي وحرارة الخزان والحرارة في المكان" data-en="Geothermal gradient, reservoir temperature &amp; heat-in-place">التدرج الحراري الأرضي وحرارة الخزان والحرارة في المكان</span></h2>
+<p class="lead"><span data-ar="حرارة عند العمق من تدرج خطي، وحرارة في المكان حجمية بعامل استخلاص مدخل" data-en="Temperature at depth from a linear gradient, and volumetric heat-in-place with a user recovery factor">حرارة عند العمق من تدرج خطي، وحرارة في المكان حجمية بعامل استخلاص مدخل</span> <span class="tag" data-ar="نموذج مبسّط موسوم — تعليمي" data-en="Simplified labelled model — educational">نموذج مبسّط موسوم — تعليمي</span></p>
+<div class="fields">
+<div class="f"><label for="in_tSurf" data-ar="حرارة سطح °C" data-en="Surface temp °C">حرارة سطح °C</label><input id="in_tSurf" data-k="tSurf" type="number" step="0.5" value="15" inputmode="decimal"></div>
+<div class="f"><label for="in_grad" data-ar="تدرج °C/km" data-en="Gradient °C/km">تدرج °C/km</label><input id="in_grad" data-k="grad" type="number" step="0.5" value="30" inputmode="decimal"></div>
+<div class="f"><label for="in_depth" data-ar="عمق m" data-en="Depth m">عمق m</label><input id="in_depth" data-k="depth" type="number" step="50" value="2500" inputmode="decimal"></div>
+<div class="f"><label for="in_areaKm2" data-ar="مساحة km²" data-en="Area km²">مساحة km²</label><input id="in_areaKm2" data-k="areaKm2" type="number" step="0.1" value="2" inputmode="decimal"></div>
+<div class="f"><label for="in_thick" data-ar="سماكة خزان m" data-en="Reservoir thickness m">سماكة خزان m</label><input id="in_thick" data-k="thick" type="number" step="10" value="500" inputmode="decimal"></div>
+<div class="f"><label for="in_phi" data-ar="مسامية —" data-en="Porosity —">مسامية —</label><input id="in_phi" data-k="phi" type="number" step="0.01" value="0.12" inputmode="decimal"></div>
+<div class="f"><label for="in_rhoRock" data-ar="كثافة صخر kg/m³" data-en="Rock density kg/m³">كثافة صخر kg/m³</label><input id="in_rhoRock" data-k="rhoRock" type="number" step="10" value="2600" inputmode="decimal"></div>
+<div class="f"><label for="in_cpRock" data-ar="cp صخر J/kg·K" data-en="Rock cp J/kg·K">cp صخر J/kg·K</label><input id="in_cpRock" data-k="cpRock" type="number" step="10" value="900" inputmode="decimal"></div>
+<div class="f"><label for="in_rhoFluid" data-ar="كثافة مائع kg/m³" data-en="Fluid density kg/m³">كثافة مائع kg/m³</label><input id="in_rhoFluid" data-k="rhoFluid" type="number" step="5" value="950" inputmode="decimal"></div>
+<div class="f"><label for="in_cpFluid" data-ar="cp مائع J/kg·K" data-en="Fluid cp J/kg·K">cp مائع J/kg·K</label><input id="in_cpFluid" data-k="cpFluid" type="number" step="10" value="4180" inputmode="decimal"></div>
+<div class="f"><label for="in_tRef" data-ar="حرارة مرجعية °C" data-en="Reference temp °C">حرارة مرجعية °C</label><input id="in_tRef" data-k="tRef" type="number" step="0.5" value="15" inputmode="decimal"></div>
+<div class="f"><label for="in_recF" data-ar="عامل استخلاص —" data-en="Recovery factor —">عامل استخلاص —</label><input id="in_recF" data-k="recF" type="number" step="0.01" value="0.15" inputmode="decimal"></div>
+<div class="f"><label for="in_lifeY" data-ar="عمر إنتاج سنة" data-en="Production life yr">عمر إنتاج سنة</label><input id="in_lifeY" data-k="lifeY" type="number" step="1" value="25" inputmode="decimal"></div>
+</div>
+<div class="res" id="res1"></div><div class="warn" id="warn1" role="alert"></div>
+<canvas class="chart" id="chart1" role="img" aria-label="رسم التدرج الحراري" data-aria-ar="رسم التدرج الحراري" data-aria-en="Geothermal gradient chart"></canvas>
+<div class="eq"><span class="eq-ar">T(z)=T_s+G·z ؛ C_bulk=(1-φ)ρ_r c_r+φρ_f c_f ؛ HIP=V·C_bulk·(T_res−T_ref) ؛ القابلة للاستخلاص=HIP·RF (مبسّطة موسومة)</span><span class="eq-en">T(z)=T_s+G·z ; C_bulk=(1-φ)ρ_r c_r+φρ_f c_f ; HIP=V·C_bulk·(T_res−T_ref) ; Recoverable=HIP·RF (simplified, labelled)</span></div></section>
+<section id="m2"><h2><span class="n">2</span><span data-ar="زوج إنتاج/حقن (Doublet)" data-en="Production/injection doublet">زوج إنتاج/حقن (Doublet)</span></h2>
+<p class="lead"><span data-ar="قدرة حرارية من التدفق الكتلي وΔT، هبوط ضغط رأس بئر مبسّط موسوم، وزمن اختراق حراري بحجم مكنوس مبسّط موسوم" data-en="Thermal power from mass flow and ΔT, labelled simplified wellhead pressure drop, and labelled simplified swept-volume thermal breakthrough">قدرة حرارية من التدفق الكتلي وΔT، هبوط ضغط رأس بئر مبسّط موسوم، وزمن اختراق حراري بحجم مكنوس مبسّط موسوم</span> <span class="tag" data-ar="هبوط ضغط واختراق مبسّطان موسومان" data-en="Simplified labelled Δp &amp; breakthrough">هبوط ضغط واختراق مبسّطان موسومان</span></p>
+<div class="fields">
+<div class="f"><label for="in_mdot" data-ar="تدفق كتلي kg/s" data-en="Mass flow kg/s">تدفق كتلي kg/s</label><input id="in_mdot" data-k="mdot" type="number" step="1" value="50" inputmode="decimal"></div>
+<div class="f"><label for="in_tProd" data-ar="حرارة إنتاج °C" data-en="Production temp °C">حرارة إنتاج °C</label><input id="in_tProd" data-k="tProd" type="number" step="1" value="90" inputmode="decimal"></div>
+<div class="f"><label for="in_tInj" data-ar="حرارة حقن °C" data-en="Injection temp °C">حرارة حقن °C</label><input id="in_tInj" data-k="tInj" type="number" step="1" value="45" inputmode="decimal"></div>
+<div class="f"><label for="in_cpBrine" data-ar="cp محلول J/kg·K" data-en="Brine cp J/kg·K">cp محلول J/kg·K</label><input id="in_cpBrine" data-k="cpBrine" type="number" step="10" value="4180" inputmode="decimal"></div>
+<div class="f"><label for="in_rhoBrine" data-ar="كثافة محلول kg/m³" data-en="Brine density kg/m³">كثافة محلول kg/m³</label><input id="in_rhoBrine" data-k="rhoBrine" type="number" step="5" value="970" inputmode="decimal"></div>
+<div class="f"><label for="in_wellD" data-ar="قطر بئر m" data-en="Well diameter m">قطر بئر m</label><input id="in_wellD" data-k="wellD" type="number" step="0.01" value="0.22" inputmode="decimal"></div>
+<div class="f"><label for="in_wellL" data-ar="طول كل بئر m" data-en="Each well length m">طول كل بئر m</label><input id="in_wellL" data-k="wellL" type="number" step="50" value="2500" inputmode="decimal"></div>
+<div class="f"><label for="in_fricF" data-ar="عامل احتكاك f —" data-en="Friction factor f —">عامل احتكاك f —</label><input id="in_fricF" data-k="fricF" type="number" step="0.001" value="0.018" inputmode="decimal"></div>
+<div class="f"><label for="in_dpRes" data-ar="Δp خزان MPa (مدخل)" data-en="Reservoir Δp MPa (input)">Δp خزان MPa (مدخل)</label><input id="in_dpRes" data-k="dpRes" type="number" step="0.1" value="1.5" inputmode="decimal"></div>
+<div class="f"><label for="in_pumpEff" data-ar="كفاءة مضخة —" data-en="Pump efficiency —">كفاءة مضخة —</label><input id="in_pumpEff" data-k="pumpEff" type="number" step="0.01" value="0.75" inputmode="decimal"></div>
+<div class="f"><label for="in_spacing" data-ar="تباعد آبار m" data-en="Well spacing m">تباعد آبار m</label><input id="in_spacing" data-k="spacing" type="number" step="10" value="800" inputmode="decimal"></div>
+<div class="f"><label for="in_payThick" data-ar="سماكة منتجة m" data-en="Pay thickness m">سماكة منتجة m</label><input id="in_payThick" data-k="payThick" type="number" step="5" value="100" inputmode="decimal"></div>
+</div>
+<div class="res" id="res2"></div><div class="warn" id="warn2" role="alert"></div>
+<div class="eq"><span class="eq-ar">Q_th=ṁ·cp·ΔT ؛ Δp لكل بئر=f(L/D)ρv²/2 (مبسّط) ؛ زمن الاختراق=(L²·h·φ·R)/Q_vol وR=C_bulk/(φρ_f c_f) (حجم مكنوس مبسّط، سماكة منتظمة، بلا شقوق/تشتت)</span><span class="eq-en">Q_th=ṁ·cp·ΔT ; Δp_well=f(L/D)ρv²/2 per well (simplified) ; t_bt=(L²·h·φ·R)/Q_vol, R=C_bulk/(φρ_f c_f) (simplified swept-volume, uniform pay, no fractures/dispersion)</span></div></section>
+<section id="m3"><h2><span class="n">3</span><span data-ar="دورة ثنائية ORC ووميض مبسّط" data-en="Binary ORC cycle &amp; simplified flash">دورة ثنائية ORC ووميض مبسّط</span></h2>
+<p class="lead"><span data-ar="حد كارنو وكفاءة قانون ثانٍ مدخلة وقدرة صافية واستهلاك محلول نوعي، وقسم وميض مبسّط موسوم بكسرة بخار وشغل نوعي مدخلين" data-en="Carnot limit, user second-law efficiency, net power and specific brine consumption, plus a labelled simplified flash section with user steam fraction and specific work">حد كارنو وكفاءة قانون ثانٍ مدخلة وقدرة صافية واستهلاك محلول نوعي، وقسم وميض مبسّط موسوم بكسرة بخار وشغل نوعي مدخلين</span> <span class="tag" data-ar="ORC بحد كارنو — وميض مبسّط موسوم" data-en="Carnot-bounded ORC — simplified labelled flash">ORC بحد كارنو — وميض مبسّط موسوم</span></p>
+<div class="fields">
+<div class="f"><label for="in_orcHot" data-ar="حرارة مصدر °C" data-en="Source temp °C">حرارة مصدر °C</label><input id="in_orcHot" data-k="orcHot" type="number" step="1" value="90" inputmode="decimal"></div>
+<div class="f"><label for="in_orcCold" data-ar="حرارة مصرف °C" data-en="Sink temp °C">حرارة مصرف °C</label><input id="in_orcCold" data-k="orcCold" type="number" step="1" value="25" inputmode="decimal"></div>
+<div class="f"><label for="in_etaII" data-ar="كفاءة قانون ثانٍ —" data-en="Second-law efficiency —">كفاءة قانون ثانٍ —</label><input id="in_etaII" data-k="etaII" type="number" step="0.01" value="0.45" inputmode="decimal"></div>
+<div class="f"><label for="in_orcMdot" data-ar="تدفق محلول kg/s" data-en="Brine flow kg/s">تدفق محلول kg/s</label><input id="in_orcMdot" data-k="orcMdot" type="number" step="1" value="50" inputmode="decimal"></div>
+<div class="f"><label for="in_orcCp" data-ar="cp محلول J/kg·K" data-en="Brine cp J/kg·K">cp محلول J/kg·K</label><input id="in_orcCp" data-k="orcCp" type="number" step="10" value="4180" inputmode="decimal"></div>
+<div class="f"><label for="in_orcOut" data-ar="حرارة خروج محلول °C" data-en="Brine outlet °C">حرارة خروج محلول °C</label><input id="in_orcOut" data-k="orcOut" type="number" step="1" value="50" inputmode="decimal"></div>
+<div class="f"><label for="in_parasitic" data-ar="حصة طفيليات —" data-en="Parasitic fraction —">حصة طفيليات —</label><input id="in_parasitic" data-k="parasitic" type="number" step="0.01" value="0.12" inputmode="decimal"></div>
+<div class="f"><label for="in_flashX" data-ar="كسرة بخار وميض — (مدخل)" data-en="Flash steam fraction — (input)">كسرة بخار وميض — (مدخل)</label><input id="in_flashX" data-k="flashX" type="number" step="0.01" value="0.05" inputmode="decimal"></div>
+<div class="f"><label for="in_flashW" data-ar="شغل نوعي بخار kJ/kg (مدخل)" data-en="Steam specific work kJ/kg (input)">شغل نوعي بخار kJ/kg (مدخل)</label><input id="in_flashW" data-k="flashW" type="number" step="10" value="450" inputmode="decimal"></div>
+<div class="f"><label for="in_flashEff" data-ar="كفاءة توربين وميض —" data-en="Flash turbine efficiency —">كفاءة توربين وميض —</label><input id="in_flashEff" data-k="flashEff" type="number" step="0.01" value="0.8" inputmode="decimal"></div>
+</div>
+<div class="res" id="res3"></div><div class="warn" id="warn3" role="alert"></div>
+<div class="eq"><span class="eq-ar">η_Carnot=1−T_cold/T_hot (كلفن) ؛ η=η_II·η_Carnot ؛ P_net=ṁ·cp·ΔT·η·(1−طفيليات) ؛ وميض P=ṁ·x·w·η_t (مبسّط، x وw من المستخدم)</span><span class="eq-en">η_Carnot=1−T_cold/T_hot (K) ; η=η_II·η_Carnot ; P_net=ṁ·cp·ΔT·η·(1−parasitic) ; Flash P=ṁ·x·w·η_t (simplified, user x &amp; w)</span></div></section>
+<section id="m4"><h2><span class="n">4</span><span data-ar="مبادل حراري للاستخدام المباشر" data-en="Direct-use heat exchanger">مبادل حراري للاستخدام المباشر</span></h2>
+<p class="lead"><span data-ar="LMTD وUA وفعالية ε-NTU وحرارتا خروج الطرفين لتيار معاكس" data-en="LMTD, UA, effectiveness-NTU and both outlet temperatures, counterflow">LMTD وUA وفعالية ε-NTU وحرارتا خروج الطرفين لتيار معاكس</span> <span class="tag" data-ar="مبسّط موسوم — تيار معاكس، cp ثابت، بلا تلوث/تغير طور" data-en="Simplified labelled — counterflow, constant cp, no fouling/phase change">مبسّط موسوم — تيار معاكس، cp ثابت، بلا تلوث/تغير طور</span></p>
+<div class="fields">
+<div class="f"><label for="in_hxHotIn" data-ar="دخول ساخن °C" data-en="Hot inlet °C">دخول ساخن °C</label><input id="in_hxHotIn" data-k="hxHotIn" type="number" step="1" value="90" inputmode="decimal"></div>
+<div class="f"><label for="in_hxColdIn" data-ar="دخول بارد °C" data-en="Cold inlet °C">دخول بارد °C</label><input id="in_hxColdIn" data-k="hxColdIn" type="number" step="1" value="30" inputmode="decimal"></div>
+<div class="f"><label for="in_hxMh" data-ar="تدفق ساخن kg/s" data-en="Hot flow kg/s">تدفق ساخن kg/s</label><input id="in_hxMh" data-k="hxMh" type="number" step="1" value="40" inputmode="decimal"></div>
+<div class="f"><label for="in_hxMc" data-ar="تدفق بارد kg/s" data-en="Cold flow kg/s">تدفق بارد kg/s</label><input id="in_hxMc" data-k="hxMc" type="number" step="1" value="35" inputmode="decimal"></div>
+<div class="f"><label for="in_hxCpH" data-ar="cp ساخن J/kg·K" data-en="Hot cp J/kg·K">cp ساخن J/kg·K</label><input id="in_hxCpH" data-k="hxCpH" type="number" step="10" value="4180" inputmode="decimal"></div>
+<div class="f"><label for="in_hxCpC" data-ar="cp بارد J/kg·K" data-en="Cold cp J/kg·K">cp بارد J/kg·K</label><input id="in_hxCpC" data-k="hxCpC" type="number" step="10" value="4180" inputmode="decimal"></div>
+<div class="f"><label for="in_hxUA" data-ar="UA kW/K" data-en="UA kW/K">UA kW/K</label><input id="in_hxUA" data-k="hxUA" type="number" step="5" value="250" inputmode="decimal"></div>
+</div>
+<div class="res" id="res4"></div><div class="warn" id="warn4" role="alert"></div>
+<div class="eq"><span class="eq-ar">NTU=UA/C_min ؛ ε=[1−exp(−NTU(1−Cr))]/[1−Cr·exp(−NTU(1−Cr))] تيار معاكس ؛ Q=ε·C_min·ΔT_max ؛ LMTD من فروق الأطراف</span><span class="eq-en">NTU=UA/C_min ; ε=[1−exp(−NTU(1−Cr))]/[1−Cr·exp(−NTU(1−Cr))] counterflow ; Q=ε·C_min·ΔT_max ; LMTD from terminal ΔTs</span></div></section>
+<section id="m5"><h2><span class="n">5</span><span data-ar="مضخة حرارية أرضية المصدر GSHP" data-en="Ground-source heat pump (GSHP)">مضخة حرارية أرضية المصدر GSHP</span></h2>
+<p class="lead"><span data-ar="COP تدفئة من حرارتي مصدر ومصرف بكفاءة قانون ثانٍ مدخلة، استخلاص أرضي، طول آبار بمعدل استخلاص نوعي مبسّط موسوم، وطاقة موسمية وكلفة بانبعاث مدخل" data-en="Heating COP from source/sink temperatures with user second-law efficiency, ground extraction, borehole length via labelled simplified specific extraction rate, seasonal electricity, cost and emissions from user factors">COP تدفئة من حرارتي مصدر ومصرف بكفاءة قانون ثانٍ مدخلة، استخلاص أرضي، طول آبار بمعدل استخلاص نوعي مبسّط موسوم، وطاقة موسمية وكلفة بانبعاث مدخل</span> <span class="tag" data-ar="طول آبار مبسّط موسوم" data-en="Simplified labelled borehole length">طول آبار مبسّط موسوم</span></p>
+<div class="fields">
+<div class="f"><label for="in_hpLoad" data-ar="حمل تدفئة kW" data-en="Heating load kW">حمل تدفئة kW</label><input id="in_hpLoad" data-k="hpLoad" type="number" step="0.5" value="10" inputmode="decimal"></div>
+<div class="f"><label for="in_hpSource" data-ar="حرارة مصدر أرضي °C" data-en="Ground source temp °C">حرارة مصدر أرضي °C</label><input id="in_hpSource" data-k="hpSource" type="number" step="0.5" value="5" inputmode="decimal"></div>
+<div class="f"><label for="in_hpSink" data-ar="حرارة مصرف °C" data-en="Sink temp °C">حرارة مصرف °C</label><input id="in_hpSink" data-k="hpSink" type="number" step="0.5" value="35" inputmode="decimal"></div>
+<div class="f"><label for="in_hpEtaII" data-ar="كفاءة قانون ثانٍ —" data-en="Second-law efficiency —">كفاءة قانون ثانٍ —</label><input id="in_hpEtaII" data-k="hpEtaII" type="number" step="0.01" value="0.45" inputmode="decimal"></div>
+<div class="f"><label for="in_specExt" data-ar="استخلاص نوعي W/m (مدخل)" data-en="Specific extraction W/m (input)">استخلاص نوعي W/m (مدخل)</label><input id="in_specExt" data-k="specExt" type="number" step="1" value="25" inputmode="decimal"></div>
+<div class="f"><label for="in_boreDepth" data-ar="عمق بئر واحد m" data-en="Single borehole depth m">عمق بئر واحد m</label><input id="in_boreDepth" data-k="boreDepth" type="number" step="5" value="100" inputmode="decimal"></div>
+<div class="f"><label for="in_eflh" data-ar="ساعات حمل كامل مكافئة h" data-en="Equivalent full-load hours h">ساعات حمل كامل مكافئة h</label><input id="in_eflh" data-k="eflh" type="number" step="50" value="1800" inputmode="decimal"></div>
+<div class="f"><label for="in_tariff" data-ar="تعرفة $/kWh" data-en="Tariff $/kWh">تعرفة $/kWh</label><input id="in_tariff" data-k="tariff" type="number" step="0.01" value="0.15" inputmode="decimal"></div>
+<div class="f"><label for="in_emisF" data-ar="عامل انبعاث kg/kWh" data-en="Emission factor kg/kWh">عامل انبعاث kg/kWh</label><input id="in_emisF" data-k="emisF" type="number" step="0.01" value="0.45" inputmode="decimal"></div>
+</div>
+<div class="res" id="res5"></div><div class="warn" id="warn5" role="alert"></div>
+<canvas class="chart" id="chart5" role="img" aria-label="رسم COP مقابل حرارة المصدر" data-aria-ar="رسم COP مقابل حرارة المصدر" data-aria-en="COP versus source temperature chart"></canvas>
+<div class="eq"><span class="eq-ar">COP_Carnot=T_sink/(T_sink−T_source) (كلفن) ؛ COP=η_II·COP_Carnot ؛ Q_ground=Q_heat−W ؛ L=Q_ground/q′ (مبسّط، q′ مدخل مستخدم)</span><span class="eq-en">COP_Carnot=T_sink/(T_sink−T_source) (K) ; COP=η_II·COP_Carnot ; Q_ground=Q_heat−W ; L=Q_ground/q′ (simplified, q′ user input)</span></div></section>
+<section id="m6"><h2><span class="n">6</span><span data-ar="انجراف حراري أرضي وحقل آبار" data-en="Ground thermal drift &amp; borehole field">انجراف حراري أرضي وحقل آبار</span></h2>
+<p class="lead"><span data-ar="تقدير انجراف حرارة سنوي من عدم توازن سنوي مبسّط موسوم بافتراضات معلنة — ليس محاكاة g-function" data-en="Labelled simplified annual-imbalance temperature-drift estimate with stated assumptions — not a g-function simulation">تقدير انجراف حرارة سنوي من عدم توازن سنوي مبسّط موسوم بافتراضات معلنة — ليس محاكاة g-function</span> <span class="tag" data-ar="مبسّط موسوم — ليس g-function" data-en="Simplified labelled — not g-function">مبسّط موسوم — ليس g-function</span></p>
+<div class="fields">
+<div class="f"><label for="in_extMWh" data-ar="استخلاص سنوي MWh" data-en="Annual extraction MWh">استخلاص سنوي MWh</label><input id="in_extMWh" data-k="extMWh" type="number" step="1" value="30" inputmode="decimal"></div>
+<div class="f"><label for="in_injMWh" data-ar="حقن/رفض سنوي MWh" data-en="Annual injection/rejection MWh">حقن/رفض سنوي MWh</label><input id="in_injMWh" data-k="injMWh" type="number" step="1" value="10" inputmode="decimal"></div>
+<div class="f"><label for="in_fieldVol" data-ar="حجم أرض فعّال m³ (افتراض)" data-en="Effective ground volume m³ (assumption)">حجم أرض فعّال m³ (افتراض)</label><input id="in_fieldVol" data-k="fieldVol" type="number" step="5000" value="120000" inputmode="decimal"></div>
+<div class="f"><label for="in_cBulkMJ" data-ar="سعة حجمية MJ/m³·K" data-en="Volumetric heat capacity MJ/m³·K">سعة حجمية MJ/m³·K</label><input id="in_cBulkMJ" data-k="cBulkMJ" type="number" step="0.1" value="2.4" inputmode="decimal"></div>
+<div class="f"><label for="in_recharge" data-ar="عامل إعادة شحن/فقد — (افتراض)" data-en="Recharge/loss factor — (assumption)">عامل إعادة شحن/فقد — (افتراض)</label><input id="in_recharge" data-k="recharge" type="number" step="0.05" value="0.3" inputmode="decimal"></div>
+<div class="f"><label for="in_driftYears" data-ar="سنوات" data-en="Years">سنوات</label><input id="in_driftYears" data-k="driftYears" type="number" step="1" value="20" inputmode="decimal"></div>
+</div>
+<div class="res" id="res6"></div><div class="warn" id="warn6" role="alert"></div>
+<div class="eq"><span class="eq-ar">ΔT/سنة=(E_ext−E_inj)·3.6e9·(1−إعادة شحن)/(V·C_bulk) (حجم كتلي مبسّط؛ بلا هندسة توصيل ولا تدفق جوفي ولا g-function) — موجب يعني تبريد أرض</span><span class="eq-en">ΔT/yr=(E_ext−E_inj)·3.6e9·(1−recharge)/(V·C_bulk) (simplified lumped volume; no conduction geometry, no groundwater flow, no g-function; + = ground cooling)</span></div></section>
+<section id="m7"><h2><span class="n">7</span><span data-ar="فرز ترسّب وتآكل" data-en="Scaling &amp; corrosion screening">فرز ترسّب وتآكل</span></h2>
+<p class="lead"><span data-ar="فرز بأسلوب مؤشر تشبع مبسّط موسوم من مدخلاتك — ليس نموذجاً جيوكيميائياً" data-en="Labelled simplified saturation-index-style screening from your inputs — not a geochemical model">فرز بأسلوب مؤشر تشبع مبسّط موسوم من مدخلاتك — ليس نموذجاً جيوكيميائياً</span> <span class="tag" data-ar="فرز مبسّط موسوم — ليس جيوكيمياء" data-en="Simplified labelled screen — not geochemistry">فرز مبسّط موسوم — ليس جيوكيمياء</span></p>
+<div class="fields">
+<div class="f"><label for="in_ph" data-ar="pH —" data-en="pH —">pH —</label><input id="in_ph" data-k="ph" type="number" step="0.1" value="7.2" inputmode="decimal"></div>
+<div class="f"><label for="in_caMg" data-ar="كالسيوم mg/L" data-en="Calcium mg/L">كالسيوم mg/L</label><input id="in_caMg" data-k="caMg" type="number" step="5" value="120" inputmode="decimal"></div>
+<div class="f"><label for="in_alkMg" data-ar="قلوية كـCaCO₃ mg/L" data-en="Alkalinity as CaCO₃ mg/L">قلوية كـCaCO₃ mg/L</label><input id="in_alkMg" data-k="alkMg" type="number" step="5" value="180" inputmode="decimal"></div>
+<div class="f"><label for="in_tdsMg" data-ar="مواد ذائبة TDS mg/L" data-en="TDS mg/L">مواد ذائبة TDS mg/L</label><input id="in_tdsMg" data-k="tdsMg" type="number" step="50" value="2500" inputmode="decimal"></div>
+<div class="f"><label for="in_scaleT" data-ar="حرارة ماء °C" data-en="Water temp °C">حرارة ماء °C</label><input id="in_scaleT" data-k="scaleT" type="number" step="1" value="90" inputmode="decimal"></div>
+<div class="f"><label for="in_silicaMg" data-ar="سيليكا mg/L" data-en="Silica mg/L">سيليكا mg/L</label><input id="in_silicaMg" data-k="silicaMg" type="number" step="5" value="180" inputmode="decimal"></div>
+<div class="f"><label for="in_silicaSol" data-ar="ذوبانية سيليكا mg/L (مدخل)" data-en="Silica solubility mg/L (input)">ذوبانية سيليكا mg/L (مدخل)</label><input id="in_silicaSol" data-k="silicaSol" type="number" step="5" value="250" inputmode="decimal"></div>
+<div class="f"><label for="in_chlorideMg" data-ar="كلوريد mg/L" data-en="Chloride mg/L">كلوريد mg/L</label><input id="in_chlorideMg" data-k="chlorideMg" type="number" step="10" value="800" inputmode="decimal"></div>
+</div>
+<div class="res" id="res7"></div><div class="warn" id="warn7" role="alert"></div>
+<div class="eq"><span class="eq-ar">LSI=pH−pHs وpHs=(9.3+A+B)−(C+D) بأسلوب Langelier (فرز مبسّط) ؛ نسبة سيليكا=SiO₂/ذوبانية(مدخلة) ؛ نطاق كلوريد فرز نوعي موسوم</span><span class="eq-en">LSI=pH−pHs, pHs=(9.3+A+B)−(C+D) Langelier-style (simplified screen) ; silica ratio=SiO₂/solubility(input) ; chloride band is a labelled qualitative screen</span></div></section>
+<section id="m8"><h2><span class="n">8</span><span data-ar="اقتصاديات LCOE/LCOH وNPV" data-en="Economics: LCOE/LCOH &amp; NPV">اقتصاديات LCOE/LCOH وNPV</span></h2>
+<p class="lead"><span data-ar="مدخلات CAPEX/OPEX وLCOE/LCOH مبسّطان موسومان وNPV واسترداد بمعدل خصم مدخل" data-en="CAPEX/OPEX inputs, labelled simplified LCOE/LCOH, NPV and payback with user discount rate">مدخلات CAPEX/OPEX وLCOE/LCOH مبسّطان موسومان وNPV واسترداد بمعدل خصم مدخل</span> <span class="tag" data-ar="LCOE/LCOH مبسّطان موسومان" data-en="Simplified labelled LCOE/LCOH">LCOE/LCOH مبسّطان موسومان</span></p>
+<div class="fields">
+<div class="f"><label for="in_capex" data-ar="CAPEX $" data-en="CAPEX $">CAPEX $</label><input id="in_capex" data-k="capex" type="number" step="50000" value="4500000" inputmode="decimal"></div>
+<div class="f"><label for="in_opex" data-ar="OPEX سنوي $" data-en="Annual OPEX $">OPEX سنوي $</label><input id="in_opex" data-k="opex" type="number" step="5000" value="180000" inputmode="decimal"></div>
+<div class="f"><label for="in_econPower" data-ar="قدرة كهربائية صافية kW" data-en="Net electric power kW">قدرة كهربائية صافية kW</label><input id="in_econPower" data-k="econPower" type="number" step="5" value="592" inputmode="decimal"></div>
+<div class="f"><label for="in_econHeat" data-ar="قدرة حرارية kW" data-en="Thermal power kW">قدرة حرارية kW</label><input id="in_econHeat" data-k="econHeat" type="number" step="50" value="9405" inputmode="decimal"></div>
+<div class="f"><label for="in_capF" data-ar="عامل سعة كهرباء —" data-en="Electric capacity factor —">عامل سعة كهرباء —</label><input id="in_capF" data-k="capF" type="number" step="0.01" value="0.9" inputmode="decimal"></div>
+<div class="f"><label for="in_heatCapF" data-ar="عامل سعة حرارة —" data-en="Heat capacity factor —">عامل سعة حرارة —</label><input id="in_heatCapF" data-k="heatCapF" type="number" step="0.01" value="0.6" inputmode="decimal"></div>
+<div class="f"><label for="in_discR" data-ar="معدل خصم —" data-en="Discount rate —">معدل خصم —</label><input id="in_discR" data-k="discR" type="number" step="0.005" value="0.07" inputmode="decimal"></div>
+<div class="f"><label for="in_econLife" data-ar="عمر سنة" data-en="Life yr">عمر سنة</label><input id="in_econLife" data-k="econLife" type="number" step="1" value="25" inputmode="decimal"></div>
+<div class="f"><label for="in_elecPrice" data-ar="سعر كهرباء $/kWh" data-en="Electricity price $/kWh">سعر كهرباء $/kWh</label><input id="in_elecPrice" data-k="elecPrice" type="number" step="0.005" value="0.16" inputmode="decimal"></div>
+</div>
+<div class="res" id="res8"></div><div class="warn" id="warn8" role="alert"></div>
+<div class="eq"><span class="eq-ar">CRF=r(1+r)^n/[(1+r)^n−1] ؛ LCOE=(CAPEX·CRF+OPEX)/E_elec (مبسّط، كل الكلفة للكهرباء) ؛ LCOH كذلك كل الكلفة للحرارة (تخصيص مبسّط) ؛ NPV=−CAPEX+(إيراد−OPEX)·عامل سنوي — قدرة/حرارة الاقتصاد مدخلان يدويان</span><span class="eq-en">CRF=r(1+r)^n/[(1+r)^n−1] ; LCOE=(CAPEX·CRF+OPEX)/E_elec (simplified, all cost to electricity) ; LCOH likewise all cost to heat (simplified allocation) ; NPV=−CAPEX+(revenue−OPEX)·annuity factor</span></div></section>
+<section id="m9"><h2><span class="n">9</span><span data-ar="تحليل تاريخ إنتاج CSV صارم" data-en="Strict production-history CSV analysis">تحليل تاريخ إنتاج CSV صارم</span></h2>
+<p class="lead"><span data-ar="محلّل صارم: يرفض الصفوف السيئة مع أخطاء صفّية بلا إصلاح صامت. الأعمدة month,flow_kg_s,t_prod_c,t_inj_c — سلسلة قدرة حرارية وانحدار انخفاض خطي/أسي موسوم ومجاميع بتكامل شبه منحرف (شهر = 730 ساعة افتراض معلن)." data-en="Strict parser: bad rows are rejected with row errors, no silent fixes. Columns month,flow_kg_s,t_prod_c,t_inj_c — thermal-power series, labelled linear/exponential decline regression, trapezoidal totals (1 month = 730 h, stated assumption).">محلّل صارم: يرفض الصفوف السيئة مع أخطاء صفّية بلا إصلاح صامت. الأعمدة month,flow_kg_s,t_prod_c,t_inj_c — سلسلة قدرة حرارية وانحدار انخفاض خطي/أسي موسوم ومجاميع بتكامل شبه منحرف (شهر = 730 ساعة افتراض معلن).</span> <span class="tag" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</span></p>
+<div class="fields">
+<div class="f"><label for="in_csvCp" data-ar="cp محلول J/kg·K" data-en="Brine cp J/kg·K">cp محلول J/kg·K</label><input id="in_csvCp" data-k="csvCp" type="number" step="10" value="4180" inputmode="decimal"></div>
+</div>
+<div class="f"><label for="csvText" data-ar="بيانات CSV (العيّنة الافتراضية اصطناعية موسومة — استبدلها ببياناتك الحقيقية)" data-en="CSV data (default sample is labelled synthetic — replace with your real data)">بيانات CSV (العيّنة الافتراضية اصطناعية موسومة — استبدلها ببياناتك الحقيقية)</label>
+<textarea id="csvText" rows="8" dir="ltr" spellcheck="false">month,flow_kg_s,t_prod_c,t_inj_c
+1,52.0,92.00,46.0
+2,51.3,91.75,46.1
+3,50.6,91.50,46.2
+4,49.9,91.25,46.3
+5,49.2,91.00,46.4
+6,48.5,90.75,46.5
+7,47.8,90.50,46.6
+8,47.1,90.25,46.7
+9,46.4,90.00,46.8
+10,45.7,89.75,46.9
+11,45.0,89.50,47.0
+12,44.3,89.25,47.1</textarea></div>
+<div style="margin-top:10px"><button class="btn" id="csvBtn" type="button" data-ar="حلّل CSV" data-en="Analyse CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSampleBtn" type="button" data-ar="استعد العيّنة الاصطناعية الموسومة" data-en="Restore labelled synthetic sample">استعد العيّنة الاصطناعية الموسومة</button>
+<span id="csvStatus" role="status"></span></div>
+<div class="err" id="csvErr" role="alert"></div>
+<div class="res" id="res9"></div>
+<canvas class="chart" id="chart9" role="img" aria-label="رسم سلسلة القدرة الحرارية من CSV" data-aria-ar="رسم سلسلة القدرة الحرارية من CSV" data-aria-en="CSV thermal power series chart"></canvas>
+<div class="eq"><span class="eq-ar">P_th(kW)=flow·cp·(t_prod−t_inj)/1000 ؛ انحدار انخفاض خطي وأسي (ln P) موسوم ؛ طاقة=تكامل شبه منحرف ∫P dt وشهر=730 ساعة (معلن)</span><span class="eq-en">P_th(kW)=flow·cp·(t_prod−t_inj)/1000 ; linear &amp; exponential (ln P) decline regression, labelled ; energy=trapezoidal ∫P dt, 1 month=730 h (stated)</span></div>
+</section>
+<section id="refs"><h2><span class="n">§</span><span data-ar="معادلات ومراجع وحدود نموذج" data-en="Equations, references &amp; model limits">معادلات ومراجع وحدود نموذج</span></h2>
+<ul class="refs">
+<li data-ar="الحرارة في المكان: حجمية مبسّطة موسومة؛ لا تثبت احتياطياً قابلاً للإنتاج ولا نفاذية ولا اتصالاً هيدروليكياً." data-en="Heat-in-place: labelled simplified volumetric estimate; it proves no producible reserve, permeability, or hydraulic connection.">الحرارة في المكان: حجمية مبسّطة موسومة؛ لا تثبت احتياطياً قابلاً للإنتاج ولا نفاذية ولا اتصالاً هيدروليكياً.</li>
+<li data-ar="الاختراق الحراري: حجم مكنوس مبسّط موسوم بافتراض سماكة منتظمة بلا شقوق أو تشتت أو تدفق طبيعي — ليس محاكاة خزان." data-en="Thermal breakthrough: labelled simplified swept-volume estimate assuming uniform pay with no fractures, dispersion, or natural flow — not reservoir simulation.">الاختراق الحراري: حجم مكنوس مبسّط موسوم بافتراض سماكة منتظمة بلا شقوق أو تشتت أو تدفق طبيعي — ليس محاكاة خزان.</li>
+<li data-ar="ORC محدود بكارنو وكفاءة قانون ثانٍ مدخلة؛ الوميض مبسّط موسوم بكسرة بخار وشغل نوعي من المستخدم — لا خصائص بخار/محلول حقيقية هنا." data-en="ORC is Carnot-bounded with a user second-law efficiency; flash is labelled simplified with user steam fraction and specific work — no real steam/brine properties here.">ORC محدود بكارنو وكفاءة قانون ثانٍ مدخلة؛ الوميض مبسّط موسوم بكسرة بخار وشغل نوعي من المستخدم — لا خصائص بخار/محلول حقيقية هنا.</li>
+<li data-ar="طول آبار GSHP بمعدل استخلاص نوعي مدخل مبسّط موسوم؛ التصميم الحقيقي يحتاج اختبار استجابة حرارية وg-functions وتداخل آبار. الانجراف كتلة حجمية مبسّطة موسومة، ليس g-function." data-en="GSHP borehole length uses a user specific-extraction rate, labelled simplified; real design needs a thermal response test, g-functions, and borehole interference. Drift is a labelled simplified lumped volume, not a g-function.">طول آبار GSHP بمعدل استخلاص نوعي مدخل مبسّط موسوم؛ التصميم الحقيقي يحتاج اختبار استجابة حرارية وg-functions وتداخل آبار. الانجراف كتلة حجمية مبسّطة موسومة، ليس g-function.</li>
+<li data-ar="فرز الترسّب بأسلوب Langelier مبسّط موسوم — ليس نموذجاً جيوكيميائياً ولا يغني عن تحليل مخبري وبرمجيات تشبع معتمدة." data-en="Scaling screen is Langelier-style, labelled simplified — not a geochemical model and no substitute for lab analysis and validated saturation software.">فرز الترسّب بأسلوب Langelier مبسّط موسوم — ليس نموذجاً جيوكيميائياً ولا يغني عن تحليل مخبري وبرمجيات تشبع معتمدة.</li>
+<li data-ar="مراجع تعليمية: DiPippo, Geothermal Power Plants؛ Dickson &amp; Fanelli, Geothermal Energy؛ ASHRAE Handbook — HVAC Applications (GSHP)؛ Incropera وآخرون لانتقال الحرارة والمبادلات؛ Langelier (1936) لمؤشر التشبع." data-en="Educational references: DiPippo, Geothermal Power Plants; Dickson &amp; Fanelli, Geothermal Energy; ASHRAE Handbook — HVAC Applications (GSHP); Incropera et al. for heat transfer and exchangers; Langelier (1936) for the saturation index.">مراجع تعليمية: DiPippo, Geothermal Power Plants؛ Dickson &amp; Fanelli, Geothermal Energy؛ ASHRAE Handbook — HVAC Applications (GSHP)؛ Incropera وآخرون لانتقال الحرارة والمبادلات؛ Langelier (1936) لمؤشر التشبع.</li>
+<li data-ar="المبادل: تيار معاكس وcp ثابت مبسّط موسوم، بلا تلوث أو تغير طور أو توزيع تدفق. الاقتصاديات: تخصيص كل الكلفة للكهرباء في LCOE وللحرارة في LCOH مبسّط موسوم، وNPV لإيراد الكهرباء فقط. CSV: انحدار انخفاض موسوم وتكامل شبه منحرف بافتراض شهر=730 ساعة. التدرج خطي افتراضاً، وΔp الاحتكاك مبسّط موسوم." data-en="HX: counterflow constant-cp simplified labelled, no fouling, phase change or maldistribution. Economics: all-cost-to-electricity LCOE and all-cost-to-heat LCOH simplified labelled allocation; NPV counts electricity revenue only. CSV: labelled decline regression and trapezoidal integration assuming 1 month = 730 h. Gradient is assumed linear; friction Δp is simplified labelled.">المبادل: تيار معاكس وcp ثابت مبسّط موسوم، بلا تلوث أو تغير طور أو توزيع تدفق. الاقتصاديات: تخصيص كل الكلفة للكهرباء في LCOE وللحرارة في LCOH مبسّط موسوم، وNPV لإيراد الكهرباء فقط. CSV: انحدار انخفاض موسوم وتكامل شبه منحرف بافتراض شهر=730 ساعة. التدرج خطي افتراضاً، وΔp الاحتكاك مبسّط موسوم.</li>
+<li><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة MURTAZA ENGINEERING &amp; TECHNOLOGY LABS" data-en="Unified platform: MURTAZA ENGINEERING &amp; TECHNOLOGY LABS">المنصة الموحدة MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></li>
+</ul></section>
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · LAB 69</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p class="sub" data-ar="تعليمي فقط — النماذج المبسّطة موسومة، ليس تصميم حفر أو خزان أو شهادة تصميم." data-en="Educational only — simplified models labelled, not drilling/reservoir design or certification.">تعليمي فقط — النماذج المبسّطة موسومة، ليس تصميم حفر أو خزان أو شهادة تصميم.</p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-expanded="false" aria-controls="sabPanel" aria-label="مساعد صابونة AI" data-aria-ar="مساعد صابونة AI" data-aria-en="Sabouna AI assistant"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-aria-ar="صابونة AI" data-aria-en="Sabouna AI">
+<div class="sab-head"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="إغلاق" data-aria-ar="إغلاق" data-aria-en="Close">✕</button></div>
+<div id="sabMsgs" role="log" aria-live="polite"></div>
+<div class="quick" id="sabQuick"></div>
+<div class="sab-in"><input id="sabInput" type="text" autocomplete="off" aria-label="اسأل صابونة" data-aria-ar="اسأل صابونة" data-aria-en="Ask Sabouna"><button class="btn" id="sabSend" type="button" data-ar="إرسال" data-en="Send">إرسال</button></div>
+</div>
+<script>
+(function(){
+"use strict";
+var lang="ar",lastR=null,lastS=null,csvRows=[],csvSynthetic=true,sabHistory=[];
+var $=function(id){return document.getElementById(id);};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function T(ar,en){return lang==="ar"?ar:en;}
+function fmt(x,d){if(x===Infinity)return"∞";if(x===-Infinity)return"−∞";if(!isFinite(x))return"—";if(d===undefined)d=2;
+ if(Math.abs(x)>=1e7||(Math.abs(x)<0.001&&x!==0))return x.toExponential(3);
+ return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function logEvent(ar,en){var el=$("eventLog");if(!el)return;var div=document.createElement("div");
+ div.textContent=new Date().toLocaleTimeString()+" · "+T(ar,en);el.prepend(div);
+ while(el.children.length>30)el.removeChild(el.lastChild);}
+function readState(){var s={},els=document.querySelectorAll("[data-k]");
+ for(var i=0;i<els.length;i++)s[els[i].getAttribute("data-k")]=parseFloat(els[i].value);return s;}
+function rows(id,list){$(id).innerHTML=list.map(function(r){
+ return '<div class="rrow"><div class="rl">'+T(r[0],r[1])+'</div><div class="rv">'+r[2]+' <small>'+(r[3]||"")+'</small></div></div>';}).join("");}
+function warn(id,msgs){var el=$(id);if(msgs.length){el.textContent="⚠ "+msgs.join(" · ");el.classList.add("on");}
+ else{el.textContent="";el.classList.remove("on");}}
+function compute(s){
+ var R={};
+ var tRes=s.tSurf+s.grad*s.depth/1000;
+ var cBulk=(1-s.phi)*s.rhoRock*s.cpRock+s.phi*s.rhoFluid*s.cpFluid;
+ var vol=s.areaKm2*1e6*s.thick;
+ var hipJ=vol*cBulk*(tRes-s.tRef);
+ R.res={tRes:tRes,cBulk:cBulk,vol:vol,hipPJ:hipJ/1e15,recPJ:hipJ*s.recF/1e15,
+  avgMW:(hipJ*s.recF)/(s.lifeY*365.25*86400)/1e6};
+ var qTh=s.mdot*s.cpBrine*(s.tProd-s.tInj)/1e6;
+ var aWell=Math.PI*s.wellD*s.wellD/4, vWell=aWell>0?s.mdot/(s.rhoBrine*aWell):NaN;
+ var dpWell=s.fricF*(s.wellL/s.wellD)*s.rhoBrine*vWell*vWell/2/1e6;
+ var dpTot=2*dpWell+s.dpRes;
+ var pumpKW=s.rhoBrine>0&&s.pumpEff>0?(s.mdot/s.rhoBrine)*(dpTot*1e6)/s.pumpEff/1000:NaN;
+ var retard=(s.phi>0)?cBulk/(s.phi*s.rhoFluid*s.cpFluid):NaN;
+ var poreVol=s.spacing*s.spacing*s.payThick*s.phi;
+ var qVol=s.mdot/s.rhoBrine;
+ var btYears=qVol>0?poreVol*retard/qVol/(365.25*86400):NaN;
+ R.dub={qTh:qTh,vWell:vWell,dpWell:dpWell,dpTot:dpTot,pumpKW:pumpKW,retard:retard,btYears:btYears};
+ var thK=s.orcHot+273.15,tcK=s.orcCold+273.15;
+ var etaC=thK>0?1-tcK/thK:NaN, eta=s.etaII*etaC;
+ var qIn=s.orcMdot*s.orcCp*(s.orcHot-s.orcOut)/1e6;
+ var pGross=qIn*eta*1000, pNet=pGross*(1-s.parasitic);
+ var flashKW=s.orcMdot*s.flashX*s.flashW*s.flashEff;
+ R.orc={etaC:etaC,eta:eta,qIn:qIn,pGross:pGross,pNet:pNet,flashKW:flashKW,
+  specBrine:pNet>0?s.orcMdot*3600/pNet:NaN};
+ var ch=s.hxMh*s.hxCpH/1000, cc=s.hxMc*s.hxCpC/1000;
+ var cmin=Math.min(ch,cc),cmax=Math.max(ch,cc),cr=cmax>0?cmin/cmax:NaN;
+ var ntu=cmin>0?s.hxUA/cmin:NaN, eff;
+ if(Math.abs(1-cr)<1e-9)eff=ntu/(1+ntu);
+ else{var ex=Math.exp(-ntu*(1-cr));eff=(1-ex)/(1-cr*ex);}
+ var qHx=eff*cmin*(s.hxHotIn-s.hxColdIn);
+ var thOut=ch>0?s.hxHotIn-qHx/ch:NaN, tcOut=cc>0?s.hxColdIn+qHx/cc:NaN;
+ var dt1=s.hxHotIn-tcOut,dt2=thOut-s.hxColdIn,lmtd;
+ if(dt1>0&&dt2>0)lmtd=Math.abs(dt1-dt2)<1e-9?dt1:(dt1-dt2)/Math.log(dt1/dt2);else lmtd=NaN;
+ R.hx={ch:ch,cc:cc,cmin:cmin,cr:cr,ntu:ntu,eff:eff,q:qHx,thOut:thOut,tcOut:tcOut,lmtd:lmtd,
+  uaCheck:isFinite(lmtd)?s.hxUA*lmtd:NaN};
+ var sinkK=s.hpSink+273.15,srcK=s.hpSource+273.15;
+ var copC=(sinkK-srcK)>0?sinkK/(sinkK-srcK):NaN, cop=s.hpEtaII*copC;
+ var elecKW=cop>0?s.hpLoad/cop:NaN, groundKW=cop>1?s.hpLoad-elecKW:NaN;
+ var boreLen=s.specExt>0?groundKW*1000/s.specExt:NaN;
+ var boreCount=(isFinite(boreLen)&&s.boreDepth>0)?Math.ceil(boreLen/s.boreDepth):NaN;
+ var seasonElec=elecKW*s.eflh, seasonHeat=s.hpLoad*s.eflh;
+ R.hp={copC:copC,cop:cop,elecKW:elecKW,groundKW:groundKW,boreLen:boreLen,boreCount:boreCount,
+  installed:boreCount*s.boreDepth,seasonElec:seasonElec,seasonHeat:seasonHeat,
+  seasonCost:seasonElec*s.tariff,seasonCO2:seasonElec*s.emisF};
+ var netMWh=s.extMWh-s.injMWh;
+ var driftYr=(s.fieldVol>0&&s.cBulkMJ>0)?netMWh*3.6e9*(1-s.recharge)/(s.fieldVol*s.cBulkMJ*1e6):NaN;
+ R.drift={netMWh:netMWh,driftYr:driftYr,driftTot:driftYr*s.driftYears};
+ var A=(Math.log10(s.tdsMg)-1)/10;
+ var B=-13.12*Math.log10(s.scaleT+273.15)+34.55;
+ var C=Math.log10(s.caMg*2.497)-0.4, D=Math.log10(s.alkMg);
+ var phs=(9.3+A+B)-(C+D), lsi=s.ph-phs;
+ R.scale={A:A,B:B,C:C,D:D,phs:phs,lsi:lsi,
+  silicaRatio:s.silicaSol>0?s.silicaMg/s.silicaSol:NaN,
+  chlorideBand:s.chlorideMg<250?0:(s.chlorideMg<1000?1:2)};
+ var r=s.discR,n=s.econLife;
+ var crf=r>0?r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):(r===0&&n>0?1/n:NaN);
+ var annCost=s.capex*crf+s.opex;
+ var eElec=s.econPower*8760*s.capF, eHeat=s.econHeat*8760*s.heatCapF;
+ var revenue=eElec*s.elecPrice, netAnnual=revenue-s.opex;
+ var annFactor=r>0?(1-Math.pow(1+r,-n))/r:(r===0?n:NaN);
+ R.econ={crf:crf,annCost:annCost,eElec:eElec,eHeat:eHeat,
+  lcoe:eElec>0?annCost/eElec:NaN,lcoh:eHeat>0?annCost/eHeat:NaN,
+  revenue:revenue,netAnnual:netAnnual,npv:-s.capex+netAnnual*annFactor,
+  payback:netAnnual>0?s.capex/netAnnual:Infinity};
+ return R;
+}
+function validate(s){
+ var bad=[];
+ var pos=["depth","areaKm2","thick","rhoRock","cpRock","rhoFluid","cpFluid","lifeY","mdot","cpBrine","rhoBrine","wellD","wellL","spacing","payThick","orcMdot","orcCp","hxMh","hxMc","hxCpH","hxCpC","hxUA","hpLoad","specExt","boreDepth","eflh","fieldVol","cBulkMJ","driftYears","caMg","alkMg","tdsMg","silicaSol","capex","econPower","econHeat","econLife","csvCp"];
+ var frac=["phi","recF","pumpEff","etaII","parasitic","flashX","flashEff","hpEtaII","recharge","capF","heatCapF"];
+ Object.keys(s).forEach(function(k){if(!isFinite(s[k]))bad.push(k);});
+ pos.forEach(function(k){if(isFinite(s[k])&&s[k]<=0)bad.push(k+"≤0");});
+ frac.forEach(function(k){if(isFinite(s[k])&&(s[k]<0||s[k]>1))bad.push(k+"∉[0,1]");});
+ var nonneg=["fricF","dpRes","flashW","tariff","emisF","opex","elecPrice","extMWh","injMWh","silicaMg","chlorideMg"];
+ nonneg.forEach(function(k){if(isFinite(s[k])&&s[k]<0)bad.push(k+"<0");});
+ ["phi","pumpEff","etaII","hpEtaII","capF","heatCapF"].forEach(function(k){if(s[k]===0)bad.push(k+"=0");});
+ ["tSurf","tRef","tProd","tInj","orcHot","orcCold","orcOut","hxHotIn","hxColdIn","hpSource","hpSink","scaleT"].forEach(function(k){
+  if(isFinite(s[k])&&s[k]<=-273.15)bad.push(k+"≤-273.15");});
+ if(isFinite(s.eflh)&&s.eflh>8760)bad.push("eflh>8760");
+ if(isFinite(s.grad)&&s.grad<0)bad.push("grad<0");
+ if(isFinite(s.discR)&&s.discR<0)bad.push("discR<0");
+ if(isFinite(s.ph)&&(s.ph<0||s.ph>14))bad.push("ph∉[0,14]");
+ return bad;
+}
+function lineChart(id,pts,xlab,ylab,color){
+ var c=$(id);if(!c)return;var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ var w=c.clientWidth||600,h=c.clientHeight||230;
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+ x.fillStyle="rgba(4,12,24,.4)";x.fillRect(0,0,w,h);
+ var valid=pts.filter(function(p){return isFinite(p[0])&&isFinite(p[1]);});
+ x.fillStyle="#9db8d6";x.font="12px sans-serif";
+ if(valid.length<2){x.fillText(T("لا بيانات صالحة للرسم","No valid data to chart"),16,24);return;}
+ var xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+ valid.forEach(function(p){if(p[0]<xmin)xmin=p[0];if(p[0]>xmax)xmax=p[0];
+  if(p[1]<ymin)ymin=p[1];if(p[1]>ymax)ymax=p[1];});
+ if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
+ var pad=(ymax-ymin)*0.08;ymin-=pad;ymax+=pad;
+ var L=58,Rr=14,Tp=16,B=34;
+ x.strokeStyle="rgba(56,189,248,.35)";x.beginPath();x.moveTo(L,Tp);x.lineTo(L,h-B);x.lineTo(w-Rr,h-B);x.stroke();
+ x.fillText(ylab,L+6,16);x.fillText(xlab,w-Rr-70,h-8);
+ x.fillText(fmt(ymax,1),6,Tp+4);x.fillText(fmt(ymin,1),6,h-B);
+ x.fillText(fmt(xmin,0),L-6,h-B+16);x.fillText(fmt(xmax,0),w-Rr-34,h-B+16);
+ x.strokeStyle=color||"#34d399";x.lineWidth=2.5;x.beginPath();
+ valid.forEach(function(p,i){var px=L+(p[0]-xmin)/(xmax-xmin)*(w-L-Rr);
+  var py=Tp+(ymax-p[1])/(ymax-ymin)*(h-Tp-B);
+  if(i===0)x.moveTo(px,py);else x.lineTo(px,py);});
+ x.stroke();
+ x.fillStyle="#38bdf8";
+ valid.forEach(function(p){var px=L+(p[0]-xmin)/(xmax-xmin)*(w-L-Rr);
+  var py=Tp+(ymax-p[1])/(ymax-ymin)*(h-Tp-B);
+  x.beginPath();x.arc(px,py,3,0,6.283);x.fill();});
+}
+function render(s,R,bad){
+ var kpis=[
+  ["حرارة خزان عند العمق","Reservoir temp at depth",fmt(R.res.tRes,1),"°C"],
+  ["حرارة في المكان (مبسّطة)","Heat-in-place (simplified)",fmt(R.res.hipPJ,2),"PJ"],
+  ["قابلة للاستخلاص (مبسّطة)","Recoverable (simplified)",fmt(R.res.recPJ,2),"PJ"],
+  ["قدرة زوج حرارية","Doublet thermal power",fmt(R.dub.qTh,3),"MWth"],
+  ["اختراق حراري (مبسّط)","Thermal breakthrough (simplified)",fmt(R.dub.btYears,1),T("سنة","yr")],
+  ["قدرة ORC صافية","ORC net power",fmt(R.orc.pNet,0),"kW"],
+  ["كفاءة ORC","ORC efficiency",fmt(R.orc.eta*100,2),"%"],
+  ["حمل مبادل مباشر","Direct-use HX duty",fmt(R.hx.q/1000,3),"MW"],
+  ["فعالية مبادل ε","HX effectiveness ε",fmt(R.hx.eff,3),"—"],
+  ["COP مضخة أرضية","GSHP heating COP",fmt(R.hp.cop,2),"—"],
+  ["طول آبار مطلوب (مبسّط)","Required borehole length (simplified)",fmt(R.hp.boreLen,0),"m"],
+  ["انجراف أرضي كلي (مبسّط، موجب=تبريد)","Total ground drift (simplified, + = cooling)",fmt(R.drift.driftTot,2),"K"],
+  ["مؤشر ترسّب LSI (فرز)","Scaling LSI (screen)",fmt(R.scale.lsi,2),"—"],
+  ["LCOE (مبسّط)","LCOE (simplified)",fmt(R.econ.lcoe,4),"$/kWh"]];
+ $("kpiGrid").innerHTML=kpis.map(function(k){
+  return '<div class="kpi"><div class="kl">'+T(k[0],k[1])+'</div><div class="kv">'+k[2]+'</div><div class="ku">'+k[3]+'</div></div>';}).join("");
+ document.querySelectorAll("[data-k]").forEach(function(el){
+  var k=el.getAttribute("data-k");
+  var isBad=bad.some(function(b){return b===k||b.indexOf(k+"<")===0||b.indexOf(k+">")===0||b.indexOf(k+"≤")===0||b.indexOf(k+"=")===0||b.indexOf(k+"∉")===0;});
+  if(isBad)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");});
+ var banner=$("invalidBanner");
+ if(bad.length){banner.textContent="⚠ "+T("مدخلات غير صالحة: ","Invalid inputs: ")+bad.join(", ");
+  banner.classList.add("on");}else banner.classList.remove("on");
+ rows("res1",[
+  ["حرارة خزان عند العمق","Reservoir temp at depth",fmt(R.res.tRes,1),"°C"],
+  ["سعة حرارية حجمية كلية","Bulk volumetric heat capacity",fmt(R.res.cBulk/1e6,3),"MJ/m³·K"],
+  ["حجم خزان","Reservoir volume",fmt(R.res.vol/1e9,3),"km³"],
+  ["حرارة في المكان (مبسّطة موسومة)","Heat-in-place (simplified, labelled)",fmt(R.res.hipPJ,2),"PJ"],
+  ["قابلة للاستخلاص بعامل مدخل","Recoverable at user factor",fmt(R.res.recPJ,2),"PJ"],
+  ["متوسط قدرة حرارية على العمر","Mean thermal power over life",fmt(R.res.avgMW,2),"MWth"]]);
+ warn("warn1",[].concat(R.res.tRes<=s.tRef?[T("حرارة الخزان لا تتجاوز المرجعية — الحرارة في المكان صفر/سالبة","Reservoir temp does not exceed reference — heat-in-place zero/negative")]:[],
+  s.recF>0.5?[T("عامل استخلاص >0.5 متفائل جداً تعليمياً","Recovery factor >0.5 is very optimistic educationally")]:[]));
+ rows("res2",[
+  ["قدرة حرارية زوج","Doublet thermal power",fmt(R.dub.qTh,3),"MWth"],
+  ["سرعة في البئر","Well velocity",fmt(R.dub.vWell,2),"m/s"],
+  ["Δp احتكاك كل بئر (مبسّط)","Friction Δp per well (simplified)",fmt(R.dub.dpWell,3),"MPa"],
+  ["Δp كلي رأس بئر (مبسّط)","Total wellhead Δp (simplified)",fmt(R.dub.dpTot,3),"MPa"],
+  ["قدرة مضخة","Pump power",fmt(R.dub.pumpKW,1),"kW"],
+  ["عامل إبطاء حراري R","Thermal retardation R",fmt(R.dub.retard,2),"—"],
+  ["زمن اختراق (حجم مكنوس مبسّط)","Breakthrough (simplified swept-volume)",fmt(R.dub.btYears,1),T("سنة","yr")]]);
+ warn("warn2",[].concat(s.tProd<=s.tInj?[T("حرارة الإنتاج لا تتجاوز الحقن — قدرة حرارية صفر/سالبة","Production temp does not exceed injection — thermal power zero/negative")]:[],
+  R.dub.vWell>3?[T("سرعة بئر عالية >3 m/s تعليمياً","High well velocity >3 m/s educationally")]:[]));
+ rows("res3",[
+  ["حد كارنو","Carnot limit",fmt(R.orc.etaC*100,2),"%"],
+  ["كفاءة ORC (ηII مدخلة)","ORC efficiency (user ηII)",fmt(R.orc.eta*100,2),"%"],
+  ["حرارة داخلة من محلول","Heat in from brine",fmt(R.orc.qIn,3),"MWth"],
+  ["قدرة إجمالية","Gross power",fmt(R.orc.pGross,0),"kW"],
+  ["قدرة صافية بعد طفيليات","Net power after parasitics",fmt(R.orc.pNet,0),"kW"],
+  ["استهلاك محلول نوعي","Specific brine consumption",fmt(R.orc.specBrine,0),"kg/kWh"],
+  ["قدرة وميض (مبسّطة موسومة)","Flash power (simplified, labelled)",fmt(R.orc.flashKW,0),"kW"]]);
+ warn("warn3",[].concat(R.orc.qIn>0&&R.orc.etaC>0&&R.orc.flashKW>R.orc.qIn*R.orc.etaC*1000?[T("قدرة الوميض المبسّطة تتجاوز حد كارنو لهذا المصدر — راجع كسرة البخار/الشغل النوعي المدخلين","Simplified flash power exceeds the Carnot limit for this source — check input steam fraction/specific work")]:[],
+  s.orcOut<=s.orcCold?[T("خروج المحلول عند/تحت حرارة المصرف — مستحيل حرارياً (pinch)","Brine outlet at/below sink temperature — thermally impossible (pinch)")]:[],
+  s.orcHot<=s.orcCold?[T("حرارة المصدر لا تتجاوز المصرف — لا دورة","Source does not exceed sink — no cycle")]:[],
+  s.orcOut>=s.orcHot?[T("حرارة خروج المحلول لا تقل عن الدخول — لا حرارة داخلة","Brine outlet not below inlet — no heat input")]:[]));
+ rows("res4",[
+  ["C ساخن","C hot",fmt(R.hx.ch,1),"kW/K"],["C بارد","C cold",fmt(R.hx.cc,1),"kW/K"],
+  ["Cr = Cmin/Cmax","Cr = Cmin/Cmax",fmt(R.hx.cr,3),"—"],["NTU","NTU",fmt(R.hx.ntu,3),"—"],
+  ["فعالية ε (تيار معاكس)","Effectiveness ε (counterflow)",fmt(R.hx.eff,3),"—"],
+  ["حمل Q","Duty Q",fmt(R.hx.q,0),"kW"],
+  ["خروج ساخن","Hot outlet",fmt(R.hx.thOut,2),"°C"],["خروج بارد","Cold outlet",fmt(R.hx.tcOut,2),"°C"],
+  ["LMTD","LMTD",fmt(R.hx.lmtd,2),"K"],["فحص UA·LMTD","Check UA·LMTD",fmt(R.hx.uaCheck,0),"kW"]]);
+ warn("warn4",[].concat(R.hx.eff>0.999?[T("فعالية قريبة من 1 — LMTD يقترب من الصفر والفحص UA·LMTD غير مستقر عددياً","Effectiveness near 1 — LMTD approaches zero and the UA·LMTD check is numerically unstable")]:[],
+  s.hxHotIn<=s.hxColdIn?[T("دخول ساخن لا يتجاوز البارد — لا انتقال مفيد","Hot inlet does not exceed cold — no useful transfer")]:[]));
+ rows("res5",[
+  ["COP كارنو تدفئة","Carnot heating COP",fmt(R.hp.copC,2),"—"],
+  ["COP فعلي (ηII مدخلة)","Actual COP (user ηII)",fmt(R.hp.cop,2),"—"],
+  ["كهرباء ضاغط","Compressor electricity",fmt(R.hp.elecKW,3),"kW"],
+  ["استخلاص من الأرض","Ground extraction",fmt(R.hp.groundKW,3),"kW"],
+  ["طول آبار مطلوب (مبسّط)","Required borehole length (simplified)",fmt(R.hp.boreLen,0),"m"],
+  ["عدد آبار (تقريب لأعلى)","Borehole count (rounded up)",fmt(R.hp.boreCount,0),"—"],
+  ["طول مركّب","Installed length",fmt(R.hp.installed,0),"m"],
+  ["حرارة موسمية مسلّمة","Seasonal heat delivered",fmt(R.hp.seasonHeat,0),"kWh"],
+  ["كهرباء موسمية","Seasonal electricity",fmt(R.hp.seasonElec,0),"kWh"],
+  ["كلفة موسمية","Seasonal cost",fmt(R.hp.seasonCost,2),"$"],
+  ["انبعاثات موسمية (عامل مدخل)","Seasonal emissions (user factor)",fmt(R.hp.seasonCO2,0),"kg CO₂"]]);
+ warn("warn5",[].concat(s.hpSink<=s.hpSource?[T("حرارة المصرف لا تتجاوز المصدر — COP غير معرّف","Sink does not exceed source — COP undefined")]:[],
+  R.hp.cop<=1?[T("COP ≤1 — لا استخلاص أرضي، أُخفيت نتائج الأرض/الآبار","COP ≤1 — no ground extraction; ground/borehole results suppressed")]:[],
+  R.hp.cop>1&&R.hp.cop<2?[T("COP منخفض <2 — راجع الحرارات/ηII تعليمياً","Low COP <2 — check temperatures/ηII educationally")]:[]));
+ rows("res6",[
+  ["عدم توازن سنوي صافٍ","Net annual imbalance",fmt(R.drift.netMWh,1),"MWh/yr"],
+  ["انجراف سنوي (مبسّط موسوم، موجب=تبريد أرض)","Annual drift (simplified, labelled, + = ground cooling)",fmt(R.drift.driftYr,3),"K/yr"],
+  ["انجراف كلي على السنوات (موجب=تبريد)","Total drift over years (+ = cooling)",fmt(R.drift.driftTot,2),"K"]]);
+ warn("warn6",[].concat(Math.abs(R.drift.driftTot)>5?[T("انجراف كلي |ΔT| >5 K — عدم توازن كبير تعليمياً، ليس محاكاة g-function","Total drift |ΔT| >5 K — large imbalance educationally, not a g-function simulation")]:[]));
+ var bandAr=["منخفض (فرز نوعي موسوم)","متوسط (فرز نوعي موسوم)","عالٍ (فرز نوعي موسوم)"][R.scale.chlorideBand];
+ var bandEn=["Low (labelled qualitative screen)","Moderate (labelled qualitative screen)","High (labelled qualitative screen)"][R.scale.chlorideBand];
+ rows("res7",[
+  ["pHs (أسلوب Langelier مبسّط)","pHs (simplified Langelier-style)",fmt(R.scale.phs,2),"—"],
+  ["LSI = pH − pHs (فرز مبسّط)","LSI = pH − pHs (simplified screen)",fmt(R.scale.lsi,2),"—"],
+  ["ميل ترسّب كربونات","Carbonate scaling tendency",!isFinite(R.scale.lsi)?"—":(R.scale.lsi>0.5?T("عالٍ","High"):(R.scale.lsi>0?T("متوسط","Moderate"):T("منخفض/مذيب","Low/dissolving"))),"—"],
+  ["نسبة تشبع سيليكا (ذوبانية مدخلة)","Silica saturation ratio (input solubility)",fmt(R.scale.silicaRatio,2),"—"],
+  ["نطاق كلوريد تآكلي","Chloride corrosion band",isFinite(s.chlorideMg)?T(bandAr,bandEn):"—","—"]]);
+ warn("warn7",[].concat(s.chlorideMg>=1000?[T("كلوريد عالٍ ≥1000 mg/L بالفرز النوعي الموسوم — خطر تآكل تعليمياً","High chloride ≥1000 mg/L in labelled qualitative screen — educational corrosion risk")]:[],
+  isFinite(R.scale.lsi)&&R.scale.lsi<-0.5?[T("LSI < −0.5: ميل إذابة/تآكل بالفرز المبسّط الموسوم","LSI < −0.5: dissolving/corrosive tendency in simplified labelled screen")]:[],
+  isFinite(R.scale.lsi)&&R.scale.lsi>0.5?[T("LSI >0.5: ميل ترسّب عالٍ بالفرز المبسّط — ليس نموذجاً جيوكيميائياً","LSI >0.5: high scaling tendency in simplified screen — not a geochemical model")]:[],
+  R.scale.silicaRatio>1?[T("سيليكا فوق الذوبانية المدخلة — خطر ترسّب بالفرز","Silica above input solubility — scaling risk in screen")]:[]));
+ rows("res8",[
+  ["عامل استرداد رأسمال CRF","Capital recovery factor CRF",fmt(R.econ.crf,4),"1/yr"],
+  ["كلفة سنوية مكافئة","Equivalent annual cost",fmt(R.econ.annCost,0),"$ /yr"],
+  ["كهرباء سنوية","Annual electricity",fmt(R.econ.eElec/1e6,3),"GWh/yr"],
+  ["حرارة سنوية","Annual heat",fmt(R.econ.eHeat/1e6,2),"GWh_th/yr"],
+  ["LCOE (مبسّط، كل الكلفة للكهرباء)","LCOE (simplified, all cost to electricity)",fmt(R.econ.lcoe,4),"$/kWh"],
+  ["LCOH (مبسّط، كل الكلفة للحرارة)","LCOH (simplified, all cost to heat)",fmt(R.econ.lcoh,4),"$/kWh_th"],
+  ["إيراد كهرباء سنوي","Annual electricity revenue",fmt(R.econ.revenue,0),"$ /yr"],
+  ["صافي سنوي بعد OPEX","Net annual after OPEX",fmt(R.econ.netAnnual,0),"$ /yr"],
+  ["NPV (خصم مدخل)","NPV (user discount rate)",fmt(R.econ.npv,0),"$"],
+  ["استرداد بسيط","Simple payback",isFinite(R.econ.payback)?fmt(R.econ.payback,2):T("لا استرداد","No payback"),T("سنة","yr")]]);
+ warn("warn8",[].concat(R.econ.npv<0?[T("NPV سالب وسعر الكهرباء دون LCOE المبسّط عند المدخلات الحالية","Negative NPV and electricity price below simplified LCOE at current inputs")]:[],
+  isFinite(R.econ.payback)&&R.econ.payback>s.econLife?[T("الاسترداد البسيط يتجاوز عمر المشروع المدخل","Simple payback exceeds input project life")]:[]));
+ var depthPts=[];for(var i=0;i<=10;i++){var z=s.depth*i/10;depthPts.push([z,s.tSurf+s.grad*z/1000]);}
+ lineChart("chartDash",depthPts,T("عمق m","depth m"),"T °C","#34d399");
+ lineChart("chart1",depthPts,T("عمق m","depth m"),"T °C","#38bdf8");
+ var copPts=[];for(var j=-5;j<=15;j+=2){var sk=s.hpSink+273.15,sr=j+273.15;
+  copPts.push([j,(sk-sr)>0?Math.min(15,s.hpEtaII*sk/(sk-sr)):NaN]);}
+ if(isFinite(s.hpSource)&&isFinite(R.hp.cop))copPts.push([s.hpSource,Math.min(15,R.hp.cop)]);
+ copPts.sort(function(a,b){return a[0]-b[0];});
+ lineChart("chart5",copPts,T("مصدر °C","source °C"),"COP","#a78bfa");
+}
+var SAMPLE_CSV="month,flow_kg_s,t_prod_c,t_inj_c\n"+Array.from({length:12},function(_,i){
+ return (i+1)+","+(52-i*0.7).toFixed(1)+","+(92-i*0.25).toFixed(2)+","+(46+i*0.1).toFixed(1);}).join("\n");
+function parseCsv(text,cp){
+ var errors=[],lines=text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+ while(lines.length&&lines[lines.length-1].trim()==="")lines.pop();
+ if(!lines.length)return{errors:[T("صف 1: ملف فارغ — الترويسة مطلوبة","Row 1: empty file — header required")],rows:[]};
+ if(lines[0]!=="month,flow_kg_s,t_prod_c,t_inj_c")
+  errors.push(T("صف 1: الترويسة يجب أن تكون بالضبط month,flow_kg_s,t_prod_c,t_inj_c",
+   "Row 1: header must be exactly month,flow_kg_s,t_prod_c,t_inj_c"));
+ var numRe=/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/,rowsOut=[],prevMonth=null;
+ for(var i=1;i<lines.length;i++){
+  var ln=i+1,parts=lines[i].split(",");
+  if(parts.length!==4){errors.push(T("صف ","Row ")+ln+T(": يجب 4 أعمدة بالضبط",": exactly 4 columns required"));continue;}
+  var vals=[],ok=true;
+  for(var j=0;j<4;j++){var raw=parts[j];
+   if(!numRe.test(raw)){errors.push(T("صف ","Row ")+ln+T(": قيمة غير رقمية صارمة «",": non-strict-numeric value \"")+raw+"\"");ok=false;}
+   else vals.push(parseFloat(raw));}
+  if(!ok)continue;
+  if(!/^\d+$/.test(parts[0])||vals[0]<=0||vals[0]>12000){errors.push(T("صف ","Row ")+ln+T(": month يجب عدداً صحيحاً موجباً بلا كسور/أسس (≤12000)",": month must be a plain positive integer (≤12000)"));continue;}
+  if(!vals.every(isFinite)||vals[1]>1e6){errors.push(T("صف ","Row ")+ln+T(": قيمة غير منتهية أو تدفق خارج النطاق",": non-finite value or flow out of range"));continue;}
+  if(prevMonth!==null&&vals[0]<=prevMonth){errors.push(T("صف ","Row ")+ln+T(": month يجب أن يزداد بصرامة",": month must strictly increase"));continue;}
+  if(vals[1]<=0){errors.push(T("صف ","Row ")+ln+T(": flow_kg_s يجب > 0",": flow_kg_s must be > 0"));continue;}
+  if(vals[2]<-50||vals[2]>400||vals[3]<-50||vals[3]>400){errors.push(T("صف ","Row ")+ln+T(": حرارة خارج −50..400 °C",": temperature outside −50..400 °C"));continue;}
+  if(vals[2]<=vals[3]){errors.push(T("صف ","Row ")+ln+T(": t_prod_c يجب > t_inj_c",": t_prod_c must exceed t_inj_c"));continue;}
+  prevMonth=vals[0];
+  rowsOut.push({month:vals[0],flow:vals[1],tp:vals[2],ti:vals[3],
+   powerKW:vals[1]*cp*(vals[2]-vals[3])/1000});
+ }
+ if(rowsOut.length<3&&!errors.length)errors.push(T("يجب 3 صفوف بيانات صالحة على الأقل","At least 3 valid data rows required"));
+ if(errors.length)return{errors:errors,rows:[]};
+ return{errors:[],rows:rowsOut};
+}
+function regress(xs,ys){
+ var n=xs.length,mx=xs.reduce(function(a,b){return a+b;},0)/n,my=ys.reduce(function(a,b){return a+b;},0)/n;
+ var sxy=0,sxx=0,syy=0;
+ for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);syy+=(ys[i]-my)*(ys[i]-my);}
+ var slope=sxx>0?sxy/sxx:NaN,intercept=my-slope*mx;
+ var r2=(sxx>0&&syy>0)?(sxy*sxy)/(sxx*syy):NaN;
+ return{slope:slope,intercept:intercept,r2:r2};
+}
+function analyseCsv(silent){
+ var s=readState();
+ csvSynthetic=($("csvText").value===SAMPLE_CSV);
+ if(!isFinite(s.csvCp)||s.csvCp<=0||s.csvCp>20000){csvRows=[];$("csvStatus").textContent="";
+  var e0=$("csvErr");e0.textContent="⚠ "+T("cp المحلول يجب أن يكون بين 0 و20000 لتحليل CSV","Brine cp must be between 0 and 20000 for CSV analysis");
+  e0.classList.add("on");rows("res9",[]);lineChart("chart9",[],T("شهر","month"),"kWth","#f87171");return;}
+ var res=parseCsv($("csvText").value,s.csvCp);
+ var errEl=$("csvErr");
+ if(res.errors.length){csvRows=[];
+  errEl.textContent="⚠ "+res.errors.join(" · ");errEl.classList.add("on");
+  $("csvStatus").textContent=T("رُفض CSV — لا إصلاح صامت","CSV rejected — no silent fixes");
+  rows("res9",[]);lineChart("chart9",[],T("شهر","month"),"kWth","#f87171");
+  if(!silent)logEvent("رُفض CSV صارم: "+res.errors.length+" خطأ","Strict CSV rejected: "+res.errors.length+" errors");
+  return;}
+ errEl.classList.remove("on");csvRows=res.rows;
+ var months=csvRows.map(function(r){return r.month;});
+ var powers=csvRows.map(function(r){return r.powerKW;});
+ var lin=regress(months,powers);
+ var expR=regress(months,powers.map(function(p){return Math.log(p);}));
+ var energyMWh=0;
+ for(var i=1;i<csvRows.length;i++)
+  energyMWh+=(csvRows[i].powerKW+csvRows[i-1].powerKW)/2*(csvRows[i].month-csvRows[i-1].month)*730/1000;
+ var mean=powers.reduce(function(a,b){return a+b;},0)/powers.length;
+ rows("res9",[
+  ["صفوف صالحة","Valid rows",fmt(csvRows.length,0),"—"],
+  ["مصدر البيانات","Data source",csvSynthetic?T("عيّنة اصطناعية موسومة","Labelled synthetic sample"):T("بيانات مستخدم","User data"),"—"],
+  ["قدرة أول / آخر شهر","First / last month power",fmt(powers[0],0)+" / "+fmt(powers[powers.length-1],0),"kWth"],
+  ["متوسط قدرة","Mean power",fmt(mean,0),"kWth"],
+  ["ميل انخفاض خطي (موسوم)","Linear decline slope (labelled)",fmt(lin.slope,2),"kW/month"],
+  ["R² خطي","Linear R²",fmt(lin.r2,3),"—"],
+  ["انخفاض أسي شهري (موسوم)","Exponential monthly decline (labelled)",fmt((1-Math.exp(expR.slope))*100,2),"%/month"],
+  ["R² أسي (ln P)","Exponential R² (ln P)",fmt(expR.r2,3),"—"],
+  ["طاقة شبه منحرف (شهر=730h)","Trapezoidal energy (month=730h)",fmt(energyMWh,1),"MWh_th"]]);
+ $("csvStatus").textContent=T("قُبل CSV: ","CSV accepted: ")+csvRows.length+T(" صفاً"," rows")+
+  (csvSynthetic?T(" (عيّنة اصطناعية موسومة)"," (labelled synthetic sample)"):"");
+ lineChart("chart9",csvRows.map(function(r){return[r.month,r.powerKW];}),T("شهر","month"),"kWth","#34d399");
+ if(!silent)logEvent("حُلّل CSV صارم: "+csvRows.length+" صفاً","Strict CSV analysed: "+csvRows.length+" rows");
+}
+function download(name,content,type){
+ var blob=new Blob([content],{type:type}),url=URL.createObjectURL(blob);
+ var a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},2000);
+}
+function flatResults(R){
+ var out={};Object.keys(R).forEach(function(k){
+  Object.keys(R[k]).forEach(function(j){out[k+"."+j]=R[k][j];});});return out;
+}
+function exportData(kind){
+ analyseCsv(true);
+ if(!lastR||!lastS)return;
+ if(kind==="json"){
+  download("lab69-geothermal-gshp.json",JSON.stringify(
+   {lab:69,project:"lab-geothermal-energy-gshp",developer:"Developer Mortada / المطور مرتضى",
+    inputs:lastS,results:flatResults(lastR),csvRows:csvRows,csvSynthetic:csvSynthetic},
+   function(k,v){return typeof v==="number"&&!isFinite(v)?String(v):v;},2),
+   "application/json");
+ }else{
+  var lines=["section,key,value"];
+  Object.keys(lastS).forEach(function(k){lines.push("input,"+k+","+lastS[k]);});
+  var fr=flatResults(lastR);
+  Object.keys(fr).forEach(function(k){lines.push("result,"+k+","+fr[k]);});
+  lines.push("csv_synthetic,csvSynthetic,"+csvSynthetic);
+  csvRows.forEach(function(r){lines.push("csv_row,month_"+r.month+","+r.flow+";"+r.tp+";"+r.ti+";"+r.powerKW);});
+  download("lab69-geothermal-gshp.csv",lines.join("\n"),"text/csv");
+ }
+ $("exportStatus").textContent=T("صُدّر ","Exported ")+kind.toUpperCase();
+ logEvent("صُدّر "+kind.toUpperCase(),"Exported "+kind.toUpperCase());
+}
+function update(){
+ var s=readState(),bad=validate(s),R=compute(s);
+ lastS=s;lastR=R;render(s,R,bad);
+}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(function(el){
+  el.textContent=lang==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");});
+ document.querySelectorAll("[data-aria-ar]").forEach(function(el){
+  el.setAttribute("aria-label",lang==="ar"?el.getAttribute("data-aria-ar"):el.getAttribute("data-aria-en"));});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").placeholder=T("اسأل صابونة عن المختبر أو أي سؤال عام…","Ask Sabouna about the lab or anything…");
+ update();analyseCsv(true);renderQuick();
+}
+/* Sabouna */
+function sabAdd(text,who){
+ var div=document.createElement("div");div.className="msg "+who;div.textContent=text;
+ $("sabMsgs").appendChild(div);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return div;
+}
+function localAnswer(q){
+ var t=q.toLowerCase(),R=lastR,s=lastS;
+ if(!R)return null;
+ function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>=0)return true;return false;}
+ if(has("من صنع","من طور","who made","who developed","developer","المطور"))
+  return T("أنا صابونة AI، طوّرني المطور مرتضى (Developer Mortada).",
+   "I am Sabouna AI, developed by Developer Mortada (المطور مرتضى).");
+ if(has("اسمك","your name","who are you","من انت","من أنت"))
+  return T("أنا صابونة AI، مساعدة هذا المختبر الحراري الأرضي.",
+   "I am Sabouna AI, this geothermal lab's assistant.");
+ if(has("خزان","reservoir","حرارة في المكان","heat-in-place","heat in place","تدرج","gradient"))
+  return T("حرارة الخزان الحالية "+fmt(R.res.tRes,1)+" °C عند "+fmt(s.depth,0)+" m، والحرارة في المكان المبسّطة الموسومة "+fmt(R.res.hipPJ,2)+" PJ والقابلة للاستخلاص "+fmt(R.res.recPJ,2)+" PJ. هذا تقدير حجمي تعليمي لا يثبت احتياطياً.",
+   "Current reservoir temperature is "+fmt(R.res.tRes,1)+" °C at "+fmt(s.depth,0)+" m; labelled simplified heat-in-place is "+fmt(R.res.hipPJ,2)+" PJ and recoverable "+fmt(R.res.recPJ,2)+" PJ. This educational volumetric estimate proves no reserve.");
+ if(has("زوج","doublet","اختراق","breakthrough","حقن","injection"))
+  return T("قدرة الزوج الحرارية "+fmt(R.dub.qTh,3)+" MWth، وΔp الكلي المبسّط "+fmt(R.dub.dpTot,3)+" MPa، والاختراق الحراري بالحجم المكنوس المبسّط الموسوم "+fmt(R.dub.btYears,1)+" سنة.",
+   "Doublet thermal power is "+fmt(R.dub.qTh,3)+" MWth, simplified total Δp is "+fmt(R.dub.dpTot,3)+" MPa, and labelled simplified swept-volume breakthrough is "+fmt(R.dub.btYears,1)+" years.");
+ if(has("orc","ثنائي","binary","وميض","flash","كارنو","carnot"))
+  return T("كفاءة ORC الحالية "+fmt(R.orc.eta*100,2)+"٪ (كارنو "+fmt(R.orc.etaC*100,2)+"٪) والقدرة الصافية "+fmt(R.orc.pNet,0)+" kW. الوميض المبسّط الموسوم "+fmt(R.orc.flashKW,0)+" kW بكسرة بخار وشغل نوعي من مدخلاتك.",
+   "Current ORC efficiency is "+fmt(R.orc.eta*100,2)+"% (Carnot "+fmt(R.orc.etaC*100,2)+"%) and net power "+fmt(R.orc.pNet,0)+" kW. Labelled simplified flash is "+fmt(R.orc.flashKW,0)+" kW from your steam-fraction and specific-work inputs.");
+ if(has("مبادل","heat exchanger","lmtd","ntu","فعالية","effectiveness"))
+  return T("حمل المبادل "+fmt(R.hx.q,0)+" kW، الفعالية ε="+fmt(R.hx.eff,3)+"، LMTD="+fmt(R.hx.lmtd,2)+" K، خروج ساخن "+fmt(R.hx.thOut,2)+" °C وبارد "+fmt(R.hx.tcOut,2)+" °C.",
+   "HX duty is "+fmt(R.hx.q,0)+" kW, effectiveness ε="+fmt(R.hx.eff,3)+", LMTD="+fmt(R.hx.lmtd,2)+" K, hot outlet "+fmt(R.hx.thOut,2)+" °C and cold outlet "+fmt(R.hx.tcOut,2)+" °C.");
+ if(has("مضخة","heat pump","gshp","cop","بئر","borehole","آبار"))
+  return T("COP التدفئة "+fmt(R.hp.cop,2)+"، الاستخلاص الأرضي "+fmt(R.hp.groundKW,2)+" kW، وطول الآبار المطلوب المبسّط الموسوم "+fmt(R.hp.boreLen,0)+" m بعدد "+fmt(R.hp.boreCount,0)+" بئر. التصميم الحقيقي يحتاج اختبار استجابة حرارية.",
+   "Heating COP is "+fmt(R.hp.cop,2)+", ground extraction "+fmt(R.hp.groundKW,2)+" kW, and labelled simplified required borehole length "+fmt(R.hp.boreLen,0)+" m in "+fmt(R.hp.boreCount,0)+" boreholes. Real design needs a thermal response test.");
+ if(has("انجراف","drift","g-function"))
+  return T("الانجراف الأرضي المبسّط الموسوم "+fmt(R.drift.driftYr,3)+" K/سنة، كلياً "+fmt(R.drift.driftTot,2)+" K. هذا ليس محاكاة g-function.",
+   "Labelled simplified ground drift is "+fmt(R.drift.driftYr,3)+" K/yr, "+fmt(R.drift.driftTot,2)+" K total. This is not a g-function simulation.");
+ if(has("ترسّب","ترسب","scaling","lsi","تآكل","corrosion","سيليكا","silica"))
+  return T("LSI بالفرز المبسّط الموسوم "+fmt(R.scale.lsi,2)+" ونسبة سيليكا "+fmt(R.scale.silicaRatio,2)+". هذا فرز تعليمي ليس نموذجاً جيوكيميائياً.",
+   "Simplified labelled screen LSI is "+fmt(R.scale.lsi,2)+" and silica ratio "+fmt(R.scale.silicaRatio,2)+". This educational screen is not a geochemical model.");
+ if(has("lcoe","اقتصاد","economic","npv","استرداد","payback","كلفة","cost"))
+  return T("LCOE المبسّط الموسوم "+fmt(R.econ.lcoe,4)+" $/kWh وNPV "+fmt(R.econ.npv,0)+" $ والاسترداد البسيط "+(isFinite(R.econ.payback)?fmt(R.econ.payback,2):"—")+" سنة عند مدخلاتك.",
+   "Labelled simplified LCOE is "+fmt(R.econ.lcoe,4)+" $/kWh, NPV "+fmt(R.econ.npv,0)+" $, and simple payback "+(isFinite(R.econ.payback)?fmt(R.econ.payback,2):"—")+" years at your inputs.");
+ if(has("csv","إنتاج","production history","انخفاض","decline"))
+  var live=csvRows.length?(T(" حالياً "," Currently ")+csvRows.length+T(" صفاً، قدرة أول/آخر "," rows, first/last power ")+fmt(csvRows[0].powerKW,0)+"/"+fmt(csvRows[csvRows.length-1].powerKW,0)+" kWth"+(csvSynthetic?T(" (عيّنة اصطناعية موسومة)."," (labelled synthetic sample)."):".")):"";
+  return T("قسم CSV صارم: يرفض الصفوف السيئة بأخطاء صفّية بلا إصلاح صامت. العيّنة الافتراضية اصطناعية موسومة؛ الصق بياناتك الحقيقية بالأعمدة month,flow_kg_s,t_prod_c,t_inj_c.",
+   "The CSV section is strict: bad rows are rejected with row errors and no silent fixes. The default sample is labelled synthetic; paste your real data with columns month,flow_kg_s,t_prod_c,t_inj_c.")+live;
+ if(has("استخدام","how to use","how do i use","كيف","مساعدة","help","لوحة","dashboard","مؤشر","kpi"))
+  return T("غيّر أي مدخل في الأقسام التسعة وستتحدث لوحة المؤشرات الأربعة عشر والرسوم فوراً. صدّر CSV/JSON من اللوحة، وحلّل تاريخ إنتاجك في قسم CSV الصارم. كل نموذج مبسّط موسوم داخل قسمه.",
+   "Change any input in the nine sections and the 14-KPI dashboard and charts update immediately. Export CSV/JSON from the dashboard, and analyse your production history in the strict CSV section. Every simplified model is labelled in its section.");
+ return null;
+}
+function askSabouna(){
+ var input=$("sabInput"),q=input.value.trim();if(!q)return;
+ input.value="";sabAdd(q,"me");
+ analyseCsv(true);
+ var local=localAnswer(q);
+ if(local){sabAdd(local,"bot");sabHistory.push({role:"user",content:q},{role:"assistant",content:local});
+  sabHistory=sabHistory.slice(-10);return;}
+ var thinking=sabAdd(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+ fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{signal:ctrl?ctrl.signal:undefined,
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:q,project:"lab-geothermal-energy-gshp",lang:lang,history:sabHistory.slice(-10)})
+ }).then(function(r){if(timer)clearTimeout(timer);return r.json().catch(function(){return{};}).then(function(d){
+   if(r.ok&&d.reply){thinking.textContent=d.reply;
+    sabHistory.push({role:"user",content:q},{role:"assistant",content:d.reply});}
+   else thinking.textContent=(d&&d.error)?String(d.error):
+    T("خدمة صابونة غير متاحة الآن — اسأل عن المختبر وأجيب محلياً من بياناتك الحية.",
+     "The Sabouna service is unavailable right now — ask about the lab and I will answer locally from your live data.");
+   sabHistory=sabHistory.slice(-10);
+ });}).catch(function(){if(timer)clearTimeout(timer);
+  thinking.textContent=T("تعذّر الوصول لخدمة صابونة — أسئلة المختبر تُجاب محلياً من بياناتك الحية.",
+   "Could not reach the Sabouna service — lab questions are answered locally from your live data.");
+ });
+}
+function renderQuick(){
+ var qs=lang==="ar"?["ما حرارة الخزان؟","ما COP المضخة الأرضية؟","ما LCOE؟","كيف أستخدم المختبر؟"]:
+  ["Reservoir temperature?","GSHP COP?","What is LCOE?","How do I use this lab?"];
+ $("sabQuick").innerHTML="";
+ qs.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;
+  b.addEventListener("click",function(){$("sabInput").value=q;askSabouna();});
+  $("sabQuick").appendChild(b);});
+}
+/* Animation v2 living hero: geothermal strata + wells, single rAF, DPR<=1.5 */
+var mouse={x:innerWidth/2,y:innerHeight/3},glow={x:mouse.x,y:mouse.y};
+var particles=[];
+function initParticles(){
+ var n=Math.max(26,Math.min(72,Math.round(innerWidth*innerHeight/26000)));
+ particles=[];for(var i=0;i<n;i++)particles.push({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,
+  r:1+Math.random()*1.8,c:["#34d399","#38bdf8","#a78bfa"][i%3]});
+}
+function drawHero(t){
+ var c=$("heroCanvas");if(!c)return;
+ var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ var w=c.clientWidth||800,h=c.clientHeight||300;
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+ var sky=x.createLinearGradient(0,0,0,h*0.32);
+ sky.addColorStop(0,"#0b2a4a");sky.addColorStop(1,"#123a5e");
+ x.fillStyle=sky;x.fillRect(0,0,w,h*0.32);
+ var layers=[["#3b2f4f",0.32],["#5b3a3a",0.48],["#7a3b2e",0.64],["#a83226",0.80],["#d64524",1.0]];
+ var prev=h*0.32;
+ layers.forEach(function(L,i){
+  x.fillStyle=L[0];x.beginPath();x.moveTo(0,prev);
+  for(var px=0;px<=w;px+=24)x.lineTo(px,prev+Math.sin(px*0.012+i*1.7+t*0.0004)*5);
+  x.lineTo(w,h*L[1]);x.lineTo(0,h*L[1]);x.closePath();x.fill();prev=h*L[1];});
+ x.fillStyle="#fbbf24";x.beginPath();x.arc(w*0.86,h*0.14,20+Math.sin(t*0.003)*2,0,6.283);x.fill();
+ x.strokeStyle="rgba(251,191,36,.5)";x.lineWidth=2;
+ for(var a=0;a<8;a++){var ang=a*Math.PI/4+t*0.0006;
+  x.beginPath();x.moveTo(w*0.86+Math.cos(ang)*27,h*0.14+Math.sin(ang)*27);
+  x.lineTo(w*0.86+Math.cos(ang)*36,h*0.14+Math.sin(ang)*36);x.stroke();}
+ function well(wx,color,phase){
+  x.strokeStyle=color;x.lineWidth=5;x.beginPath();
+  x.moveTo(wx,h*0.30);x.lineTo(wx,h*0.88);x.stroke();
+  x.fillStyle=color;x.fillRect(wx-13,h*0.24,26,12);
+  for(var i=0;i<7;i++){var p=((t*0.00022+phase+i/7)%1);
+   var py=h*0.88-p*h*0.56;
+   x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(wx,py,3.2,0,6.283);x.fill();}}
+ well(w*0.30,"#38bdf8",0);well(w*0.55,"#f87171",0.4);well(w*0.72,"#34d399",0.7);
+ x.strokeStyle="rgba(56,189,248,.8)";x.lineWidth=3;x.beginPath();
+ x.moveTo(w*0.30,h*0.27);x.lineTo(w*0.55,h*0.27);x.lineTo(w*0.72,h*0.27);x.stroke();
+ for(var i=0;i<26;i++){var hx=(i*97+t*0.03)%w,hy=h*0.55+((i*53)%(h*0.4));
+  x.fillStyle="rgba(251,146,60,"+(0.35+0.3*Math.sin(t*0.004+i))+")";
+  x.beginPath();x.arc(hx,hy,2.4,0,6.283);x.fill();}
+ x.fillStyle="#e8f3ff";x.font="bold 13px sans-serif";
+ x.fillText(T("إنتاج ← حقن · حرارة أرضية","Production / injection · geothermal heat"),14,22);
+}
+function drawBg(){
+ var c=$("mzCanvas");if(!c)return;
+ var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ if(c.width!==Math.round(innerWidth*dpr)||c.height!==Math.round(innerHeight*dpr)){c.width=Math.round(innerWidth*dpr);c.height=Math.round(innerHeight*dpr);}
+ var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach(function(p){
+  var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+  if(d2<14400&&d2>1){p.vx+=dx/Math.sqrt(d2)*0.012;p.vy+=dy/Math.sqrt(d2)*0.012;}
+  p.vx*=0.985;p.vy*=0.985;p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0)p.x=innerWidth;if(p.x>innerWidth)p.x=0;
+  if(p.y<0)p.y=innerHeight;if(p.y>innerHeight)p.y=0;
+  x.fillStyle=p.c;x.globalAlpha=0.65;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();});
+ x.globalAlpha=1;
+ glow.x+=(mouse.x-glow.x)*0.08;glow.y+=(mouse.y-glow.y)*0.08;
+ var g=$("mzGlow");if(g){g.style.left=glow.x+"px";g.style.top=glow.y+"px";}
+ var max=document.documentElement.scrollHeight-innerHeight;
+ $("mzScroll").style.width=(max>0?(scrollY/max*100):0)+"%";
+}
+var rafId=null,heroVisible=true;
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){
+ heroVisible=es[0].isIntersecting;}).observe($("heroCanvas"));}
+function loop(t){drawBg();if(heroVisible)drawHero(t||0);rafId=requestAnimationFrame(loop);}
+function startAnim(){
+ if(reduced){drawHero(0);return;}
+ if(rafId===null)rafId=requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+ else startAnim();
+});
+function moveEyes(cx,cy){
+ mouse.x=cx;mouse.y=cy;
+ var btn=$("sabBtn"),r=btn.getBoundingClientRect();
+ var dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+ var d=Math.max(1,Math.hypot(dx,dy)),mx=dx/d*3.4,my=dy/d*3.4;
+ document.querySelectorAll("#sabBtn .pupil").forEach(function(p){
+  p.style.transform="translate("+mx+"px,"+my+"px)";});
+}
+addEventListener("pointermove",function(e){moveEyes(e.clientX,e.clientY);},{passive:true});
+addEventListener("touchstart",function(e){if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+addEventListener("touchmove",function(e){if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+var resizeTimer=null;
+addEventListener("resize",function(){clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(function(){initParticles();update();analyseCsv(true);
+  if(reduced)drawHero(0);},120);});
+document.querySelectorAll("[data-k]").forEach(function(el){
+ el.addEventListener("input",function(){update();
+  if(el.getAttribute("data-k")==="csvCp")analyseCsv(true);});
+ el.addEventListener("change",function(){
+  logEvent("تغيّر مدخل "+el.getAttribute("data-k")+" = "+el.value,
+   "Input changed "+el.getAttribute("data-k")+" = "+el.value);});
+});
+$("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang();
+ logEvent("بُدّلت اللغة","Language switched");});
+$("expCsv").addEventListener("click",function(){exportData("csv");});
+$("expJson").addEventListener("click",function(){exportData("json");});
+$("csvBtn").addEventListener("click",function(){csvSynthetic=($("csvText").value===SAMPLE_CSV);analyseCsv();});
+$("csvSampleBtn").addEventListener("click",function(){
+ $("csvText").value=SAMPLE_CSV;csvSynthetic=true;analyseCsv();});
+$("csvText").addEventListener("input",function(){analyseCsv(true);});
+$("sabBtn").addEventListener("click",function(){
+ var p=$("sabPanel"),open=p.classList.toggle("on");
+ $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ if(open&&!$("sabMsgs").children.length)
+  sabAdd(T("مرحباً! أنا صابونة AI. اسألني عن الخزان أو الزوج أو ORC أو المضخة الأرضية — أجيب من بياناتك الحية، والأسئلة العامة عبر خدمة صابونة.",
+   "Hi! I am Sabouna AI. Ask me about the reservoir, doublet, ORC or ground-source heat pump — I answer from your live data, and general questions via the Sabouna service."),"bot");
+ if(open)$("sabInput").focus();
+});
+function closeSab(){$("sabPanel").classList.remove("on");
+ $("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("on"))closeSab();});
+$("sabSend").addEventListener("click",askSabouna);
+$("sabInput").addEventListener("keydown",function(e){if(e.key==="Enter")askSabouna();});
+initParticles();applyLang();startAnim();
+logEvent("بدأ LAB 69 — لوحة 14 مؤشراً حية","LAB 69 started — live 14-KPI dashboard");
+})();
+</script>
+</body>
+</html>
